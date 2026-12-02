@@ -208,3 +208,7 @@ logged_at,date,symbol,strategy,direction,valid,reason,entry,stop,r_multiple
 2026-12-01T12:30:18.841486+01:00,2026-11-30,ES=F,orb_zarattini,long,True,,7362.0,7337.0,-1.05
 2026-12-01T12:30:19.183498+01:00,2026-11-30,NQ=F,caja_zcoin,long,False,Ruptura sin confirmación de volumen (8430 < 1.2x promedio caja 7479),27100.0,26870.25,
 2026-12-01T12:30:19.191743+01:00,2026-11-30,NQ=F,orb_zarattini,long,True,,27064.0,26929.75,-1.05
+2026-12-02T18:59:59.609000+01:00,2026-12-01,ES=F,caja_zcoin,short,True,,7369.25,7411.25,-1.05
+2026-12-02T18:59:59.619456+01:00,2026-12-01,ES=F,orb_zarattini,short,True,,7375.0,7392.0,-1.05
+2026-12-02T18:59:59.978346+01:00,2026-12-01,NQ=F,caja_zcoin,long,True,,27439.25,27140.5,0.206
+2026-12-02T18:59:59.989243+01:00,2026-12-01,NQ=F,orb_zarattini,short,True,,27170.75,27265.75,-1.05
