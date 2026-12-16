@@ -244,3 +244,7 @@ logged_at,date,symbol,strategy,direction,valid,reason,entry,stop,r_multiple
 2026-12-15T17:24:19.865488+01:00,2026-12-14,ES=F,caja_zcoin,short,True,,7141.5,7194.25,1.268
 2026-12-15T17:24:19.877722+01:00,2026-12-14,ES=F,orb_zarattini,long,True,,7168.75,7144.25,-1.05
 2026-12-15T17:24:20.117648+01:00,2026-12-14,NQ=F,orb_zarattini,long,True,,26540.25,26339.5,-1.05
+2026-12-16T11:05:02.677290+01:00,2026-12-15,ES=F,caja_zcoin,short,True,,7044.0,7105.25,1.056
+2026-12-16T11:05:02.688186+01:00,2026-12-15,ES=F,orb_zarattini,short,True,,7074.75,7094.5,5.266
+2026-12-16T11:05:03.014420+01:00,2026-12-15,NQ=F,caja_zcoin,short,True,,26278.0,26544.0,0.439
+2026-12-16T11:05:03.024992+01:00,2026-12-15,NQ=F,orb_zarattini,short,True,,26414.0,26544.0,2.744
