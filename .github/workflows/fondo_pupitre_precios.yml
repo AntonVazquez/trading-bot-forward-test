@@ -2,7 +2,11 @@ name: Fondo Pupitre - precios diarios
 
 on:
   schedule:
-    - cron: '15 21 * * 1-5'   # lunes a viernes, 21:15 UTC (después del cierre de NY)
+    # GitHub puede retrasar o saltarse ejecuciones programadas: se lanza tres veces
+    # tras el cierre de Nueva York; si los datos no cambian, no se hace commit.
+    - cron: '7 21 * * 1-5'    # 21:07 UTC
+    - cron: '37 21 * * 1-5'   # 21:37 UTC
+    - cron: '3 22 * * 1-5'    # 22:03 UTC
   workflow_dispatch: {}
   push:
     branches: [main]
