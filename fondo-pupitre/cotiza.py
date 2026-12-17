@@ -112,7 +112,7 @@ def main():
         if kind == "valor":
             def ok(t):
                 f = FUND.get(t) or {}
-                return (f.get("pe_fwd") and 0 < f["pe_fwd"] < 15 and 0.05 < (f.get("fcf_yield") or 0) < 0.30
+                return (f.get("sector") != "Financial Services" and f.get("pe_fwd") and 0 < f["pe_fwd"] < 15 and 0.05 < (f.get("fcf_yield") or 0) < 0.30
                         and f.get("net_debt_ebitda") is not None and f["net_debt_ebitda"] < 2.5)
             rows = [r for r in rows if ok(r[0])]
             rows.sort(key=lambda r: -(FUND[r[0]]["fcf_yield"] or 0))
