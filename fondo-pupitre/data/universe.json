@@ -1,0 +1,4626 @@
+{
+"A": {
+"market": "US",
+"name": "Agilent Technologies"
+},
+"AA": {
+"market": "US",
+"name": "Alcoa"
+},
+"AAF.L": {
+"market": "EU",
+"name": "Airtel Africa"
+},
+"AAL": {
+"market": "US",
+"name": "American Airlines Group"
+},
+"AAL.L": {
+"market": "EU",
+"name": "Anglo American plc"
+},
+"AAON": {
+"market": "US",
+"name": "AAON"
+},
+"AAPL": {
+"market": "US",
+"name": "Apple Inc."
+},
+"ABBV": {
+"market": "US",
+"name": "AbbVie"
+},
+"ABDN.L": {
+"market": "EU",
+"name": "Aberdeen Group"
+},
+"ABF.L": {
+"market": "EU",
+"name": "Associated British Foods"
+},
+"ABI.BR": {
+"market": "EU",
+"name": "Anheuser-Busch InBev"
+},
+"ABNB": {
+"market": "US",
+"name": "Airbnb"
+},
+"ABT": {
+"market": "US",
+"name": "Abbott Laboratories"
+},
+"AC.PA": {
+"market": "EU",
+"name": "Accor"
+},
+"ACA.PA": {
+"market": "EU",
+"name": "Crédit Agricole"
+},
+"ACGL": {
+"market": "US",
+"name": "Arch Capital Group"
+},
+"ACI": {
+"market": "US",
+"name": "Albertsons"
+},
+"ACM": {
+"market": "US",
+"name": "AECOM"
+},
+"ACN": {
+"market": "US",
+"name": "Accenture"
+},
+"ACS.MC": {
+"market": "EU",
+"name": "ACS"
+},
+"ACX.MC": {
+"market": "EU",
+"name": "Acerinox"
+},
+"AD.AS": {
+"market": "EU",
+"name": "Ahold Delhaize"
+},
+"ADBE": {
+"market": "US",
+"name": "Adobe Inc."
+},
+"ADC": {
+"market": "US",
+"name": "Agree Realty"
+},
+"ADI": {
+"market": "US",
+"name": "Analog Devices"
+},
+"ADM": {
+"market": "US",
+"name": "Archer Daniels Midland"
+},
+"ADM.L": {
+"market": "EU",
+"name": "Admiral Group"
+},
+"ADP": {
+"market": "US",
+"name": "Automatic Data Processing"
+},
+"ADS.DE": {
+"market": "EU",
+"name": "Adidas"
+},
+"ADSK": {
+"market": "US",
+"name": "Autodesk"
+},
+"ADYEN.AS": {
+"market": "EU",
+"name": "Adyen"
+},
+"AEE": {
+"market": "US",
+"name": "Ameren"
+},
+"AEIS": {
+"market": "US",
+"name": "Advanced Energy"
+},
+"AENA.MC": {
+"market": "EU",
+"name": "AENA"
+},
+"AEP": {
+"market": "US",
+"name": "American Electric Power"
+},
+"AFG": {
+"market": "US",
+"name": "American Financial Group"
+},
+"AFL": {
+"market": "US",
+"name": "Aflac"
+},
+"AGCO": {
+"market": "US",
+"name": "AGCO"
+},
+"AGNC": {
+"market": "US",
+"name": "AGNC Investment"
+},
+"AHR": {
+"market": "US",
+"name": "American Healthcare REIT"
+},
+"AI.PA": {
+"market": "EU",
+"name": "Air Liquide"
+},
+"AIG": {
+"market": "US",
+"name": "American International Group"
+},
+"AIR.PA": {
+"market": "EU",
+"name": "Airbus"
+},
+"AIT": {
+"market": "US",
+"name": "Applied Industrial Technologies"
+},
+"AIZ": {
+"market": "US",
+"name": "Assurant"
+},
+"AJG": {
+"market": "US",
+"name": "Arthur J. Gallagher & Co."
+},
+"AKAM": {
+"market": "US",
+"name": "Akamai Technologies"
+},
+"ALAB": {
+"market": "US",
+"name": "ALAB"
+},
+"ALB": {
+"market": "US",
+"name": "Albemarle Corporation"
+},
+"ALGM": {
+"market": "US",
+"name": "Allegro MicroSystems"
+},
+"ALGN": {
+"market": "US",
+"name": "Align Technology"
+},
+"ALK": {
+"market": "US",
+"name": "Alaska Air Group"
+},
+"ALL": {
+"market": "US",
+"name": "Allstate"
+},
+"ALLE": {
+"market": "US",
+"name": "Allegion"
+},
+"ALLY": {
+"market": "US",
+"name": "Ally Financial"
+},
+"ALSN": {
+"market": "US",
+"name": "Allison Transmission"
+},
+"ALV": {
+"market": "US",
+"name": "Autoliv"
+},
+"ALV.DE": {
+"market": "EU",
+"name": "Allianz"
+},
+"ALW.L": {
+"market": "EU",
+"name": "Alliance Witan"
+},
+"AM": {
+"market": "US",
+"name": "Antero Midstream"
+},
+"AMAT": {
+"market": "US",
+"name": "Applied Materials"
+},
+"AMCR": {
+"market": "US",
+"name": "Amcor"
+},
+"AMD": {
+"market": "US",
+"name": "Advanced Micro Devices"
+},
+"AME": {
+"market": "US",
+"name": "Ametek"
+},
+"AMG": {
+"market": "US",
+"name": "Affiliated Managers Group"
+},
+"AMGN": {
+"market": "US",
+"name": "Amgen"
+},
+"AMH": {
+"market": "US",
+"name": "American Homes 4 Rent"
+},
+"AMKR": {
+"market": "US",
+"name": "Amkor Technology"
+},
+"AMP": {
+"market": "US",
+"name": "Ameriprise Financial"
+},
+"AMS.MC": {
+"market": "EU",
+"name": "Amadeus IT Group"
+},
+"AMT": {
+"market": "US",
+"name": "American Tower"
+},
+"AMZN": {
+"market": "US",
+"name": "Amazon"
+},
+"AN": {
+"market": "US",
+"name": "AutoNation"
+},
+"ANA.MC": {
+"market": "EU",
+"name": "Acciona"
+},
+"ANE.MC": {
+"market": "EU",
+"name": "Acciona Energía"
+},
+"ANET": {
+"market": "US",
+"name": "Arista Networks"
+},
+"ANF": {
+"market": "US",
+"name": "Abercrombie & Fitch"
+},
+"ANTO.L": {
+"market": "EU",
+"name": "Antofagasta plc"
+},
+"AON": {
+"market": "US",
+"name": "Aon plc"
+},
+"AOS": {
+"market": "US",
+"name": "A. O. Smith"
+},
+"APA": {
+"market": "US",
+"name": "APA Corporation"
+},
+"APD": {
+"market": "US",
+"name": "Air Products"
+},
+"APG": {
+"market": "US",
+"name": "APi Group"
+},
+"APH": {
+"market": "US",
+"name": "Amphenol"
+},
+"APO": {
+"market": "US",
+"name": "Apollo Global Management"
+},
+"APP": {
+"market": "US",
+"name": "AppLovin"
+},
+"APPF": {
+"market": "US",
+"name": "AppFolio"
+},
+"APTV": {
+"market": "US",
+"name": "Aptiv"
+},
+"AR": {
+"market": "US",
+"name": "Antero Resources"
+},
+"ARE": {
+"market": "US",
+"name": "Alexandria Real Estate Equities"
+},
+"ARES": {
+"market": "US",
+"name": "Ares Management"
+},
+"ARGX.BR": {
+"market": "EU",
+"name": "Argenx"
+},
+"ARMK": {
+"market": "US",
+"name": "Aramark"
+},
+"ARW": {
+"market": "US",
+"name": "Arrow Electronics"
+},
+"ARWR": {
+"market": "US",
+"name": "Arrowhead Pharmaceuticals"
+},
+"ASB": {
+"market": "US",
+"name": "Associated Bank"
+},
+"ASH": {
+"market": "US",
+"name": "Ashland Inc.[2]"
+},
+"ASML.AS": {
+"market": "EU",
+"name": "ASML Holding"
+},
+"ATI": {
+"market": "US",
+"name": "ATI Inc."
+},
+"ATO": {
+"market": "US",
+"name": "Atmos Energy"
+},
+"ATR": {
+"market": "US",
+"name": "AptarGroup"
+},
+"AUTO.L": {
+"market": "EU",
+"name": "Autotrader Group"
+},
+"AV.L": {
+"market": "EU",
+"name": "Aviva"
+},
+"AVAV": {
+"market": "US",
+"name": "AeroVironment"
+},
+"AVGO": {
+"market": "US",
+"name": "Broadcom"
+},
+"AVNT": {
+"market": "US",
+"name": "Avient"
+},
+"AVT": {
+"market": "US",
+"name": "Avnet"
+},
+"AVTR": {
+"market": "US",
+"name": "Avantor"
+},
+"AVY": {
+"market": "US",
+"name": "Avery Dennison"
+},
+"AWK": {
+"market": "US",
+"name": "American Water Works"
+},
+"AXON": {
+"market": "US",
+"name": "Axon Enterprise"
+},
+"AXP": {
+"market": "US",
+"name": "American Express"
+},
+"AXTA": {
+"market": "US",
+"name": "Axalta"
+},
+"AYI": {
+"market": "US",
+"name": "Acuity Inc.[3]"
+},
+"AZN.L": {
+"market": "EU",
+"name": "AstraZeneca"
+},
+"AZO": {
+"market": "US",
+"name": "AutoZone"
+},
+"BA": {
+"market": "US",
+"name": "Boeing"
+},
+"BA.L": {
+"market": "EU",
+"name": "BAE Systems"
+},
+"BAB.L": {
+"market": "EU",
+"name": "Babcock International"
+},
+"BAC": {
+"market": "US",
+"name": "Bank of America"
+},
+"BAH": {
+"market": "US",
+"name": "Booz Allen Hamilton"
+},
+"BALL": {
+"market": "US",
+"name": "Ball Corporation"
+},
+"BARC.L": {
+"market": "EU",
+"name": "Barclays"
+},
+"BAS.DE": {
+"market": "EU",
+"name": "BASF"
+},
+"BATS.L": {
+"market": "EU",
+"name": "British American Tobacco"
+},
+"BAX": {
+"market": "US",
+"name": "Baxter International"
+},
+"BAYN.DE": {
+"market": "EU",
+"name": "Bayer"
+},
+"BBOX.L": {
+"market": "EU",
+"name": "Tritax Big Box REIT"
+},
+"BBVA.MC": {
+"market": "EU",
+"name": "BBVA"
+},
+"BBWI": {
+"market": "US",
+"name": "Bath & Body Works, Inc."
+},
+"BBY": {
+"market": "US",
+"name": "Best Buy"
+},
+"BBY.L": {
+"market": "EU",
+"name": "Balfour Beatty"
+},
+"BC": {
+"market": "US",
+"name": "Brunswick"
+},
+"BCO": {
+"market": "US",
+"name": "Brink's"
+},
+"BDC": {
+"market": "US",
+"name": "Belden Inc."
+},
+"BDX": {
+"market": "US",
+"name": "Becton Dickinson"
+},
+"BE": {
+"market": "US",
+"name": "Bloom Energy"
+},
+"BEI.DE": {
+"market": "EU",
+"name": "Beiersdorf"
+},
+"BEN": {
+"market": "US",
+"name": "Franklin Resources"
+},
+"BF-B": {
+"market": "US",
+"name": "Brown–Forman"
+},
+"BG": {
+"market": "US",
+"name": "Bunge Global"
+},
+"BGEO.L": {
+"market": "EU",
+"name": "Lion Finance Group"
+},
+"BHF": {
+"market": "US",
+"name": "Brighthouse Financial"
+},
+"BIIB": {
+"market": "US",
+"name": "Biogen"
+},
+"BIL": {
+"market": "ETF",
+"name": "Letras EE. UU."
+},
+"BILL": {
+"market": "US",
+"name": "Bill Holdings"
+},
+"BIO": {
+"market": "US",
+"name": "Bio-Rad Laboratories"
+},
+"BJ": {
+"market": "US",
+"name": "BJ's Wholesale Club"
+},
+"BKNG": {
+"market": "US",
+"name": "Booking Holdings"
+},
+"BKR": {
+"market": "US",
+"name": "Baker Hughes"
+},
+"BKT.MC": {
+"market": "EU",
+"name": "Bankinter"
+},
+"BLK": {
+"market": "US",
+"name": "BlackRock"
+},
+"BLND.L": {
+"market": "EU",
+"name": "British Land"
+},
+"BMRN": {
+"market": "US",
+"name": "BioMarin Pharmaceutical"
+},
+"BMW.DE": {
+"market": "EU",
+"name": "BMW"
+},
+"BMY": {
+"market": "US",
+"name": "Bristol Myers Squibb"
+},
+"BN.PA": {
+"market": "EU",
+"name": "Danone"
+},
+"BNP.PA": {
+"market": "EU",
+"name": "BNP Paribas"
+},
+"BNR.DE": {
+"market": "EU",
+"name": "Brenntag"
+},
+"BNY": {
+"market": "US",
+"name": "BNY Mellon"
+},
+"BNZL.L": {
+"market": "EU",
+"name": "Bunzl"
+},
+"BP.L": {
+"market": "EU",
+"name": "BP"
+},
+"BR": {
+"market": "US",
+"name": "Broadridge Financial Solutions"
+},
+"BRBY.L": {
+"market": "EU",
+"name": "Burberry Group"
+},
+"BRK-B": {
+"market": "US",
+"name": "Berkshire Hathaway"
+},
+"BRKR": {
+"market": "US",
+"name": "Bruker"
+},
+"BRO": {
+"market": "US",
+"name": "Brown & Brown"
+},
+"BROS": {
+"market": "US",
+"name": "Dutch Bros Inc."
+},
+"BRX": {
+"market": "US",
+"name": "Brixmor Property Group"
+},
+"BSX": {
+"market": "US",
+"name": "Boston Scientific"
+},
+"BSY": {
+"market": "US",
+"name": "Bentley Systems"
+},
+"BTRW.L": {
+"market": "EU",
+"name": "Barratt Redrow"
+},
+"BTSG": {
+"market": "US",
+"name": "BrightSpring Health Services"
+},
+"BURL": {
+"market": "US",
+"name": "Burlington Stores"
+},
+"BVI.PA": {
+"market": "EU",
+"name": "Bureau Veritas"
+},
+"BWA": {
+"market": "US",
+"name": "BorgWarner"
+},
+"BWXT": {
+"market": "US",
+"name": "BWX Technologies"
+},
+"BX": {
+"market": "US",
+"name": "Blackstone Inc."
+},
+"BXP": {
+"market": "US",
+"name": "BXP, Inc."
+},
+"BYD": {
+"market": "US",
+"name": "Boyd Gaming"
+},
+"C": {
+"market": "US",
+"name": "Citigroup"
+},
+"CA.PA": {
+"market": "EU",
+"name": "Carrefour"
+},
+"CABK.MC": {
+"market": "EU",
+"name": "CaixaBank"
+},
+"CACI": {
+"market": "US",
+"name": "CACI International"
+},
+"CAH": {
+"market": "US",
+"name": "Cardinal Health"
+},
+"CAP.PA": {
+"market": "EU",
+"name": "Capgemini"
+},
+"CAR": {
+"market": "US",
+"name": "Avis Budget Group"
+},
+"CARR": {
+"market": "US",
+"name": "Carrier Global"
+},
+"CART": {
+"market": "US",
+"name": "Maplebear Inc."
+},
+"CASY": {
+"market": "US",
+"name": "Casey's"
+},
+"CAT": {
+"market": "US",
+"name": "Caterpillar Inc."
+},
+"CAVA": {
+"market": "US",
+"name": "Cava Group"
+},
+"CB": {
+"market": "US",
+"name": "Chubb Limited"
+},
+"CBK.DE": {
+"market": "EU",
+"name": "Commerzbank"
+},
+"CBOE": {
+"market": "US",
+"name": "Cboe Global Markets"
+},
+"CBRE": {
+"market": "US",
+"name": "CBRE Group"
+},
+"CBSH": {
+"market": "US",
+"name": "Commerce Bancshares"
+},
+"CBT": {
+"market": "US",
+"name": "Cabot Corp"
+},
+"CCC.L": {
+"market": "EU",
+"name": "Computacenter"
+},
+"CCEP.L": {
+"market": "EU",
+"name": "Coca-Cola Europacific Partners"
+},
+"CCH.L": {
+"market": "EU",
+"name": "Coca-Cola HBC"
+},
+"CCI": {
+"market": "US",
+"name": "Crown Castle"
+},
+"CCK": {
+"market": "US",
+"name": "Crown Holdings"
+},
+"CCL": {
+"market": "US",
+"name": "Carnival Corporation"
+},
+"CDE": {
+"market": "US",
+"name": "Coeur Mining"
+},
+"CDNS": {
+"market": "US",
+"name": "Cadence Design Systems"
+},
+"CDP": {
+"market": "US",
+"name": "COPT Defense Properties"
+},
+"CDW": {
+"market": "US",
+"name": "CDW Corporation"
+},
+"CEG": {
+"market": "US",
+"name": "Constellation Energy"
+},
+"CELH": {
+"market": "US",
+"name": "Celsius Holdings"
+},
+"CF": {
+"market": "US",
+"name": "CF Industries"
+},
+"CFG": {
+"market": "US",
+"name": "Citizens Financial Group"
+},
+"CFR": {
+"market": "US",
+"name": "Frost Bank"
+},
+"CG": {
+"market": "US",
+"name": "Carlyle Group (The)"
+},
+"CGNX": {
+"market": "US",
+"name": "Cognex"
+},
+"CHD": {
+"market": "US",
+"name": "Church & Dwight"
+},
+"CHDN": {
+"market": "US",
+"name": "Churchill Downs Inc."
+},
+"CHE": {
+"market": "US",
+"name": "Chemed Corp."
+},
+"CHH": {
+"market": "US",
+"name": "Choice Hotels"
+},
+"CHRD": {
+"market": "US",
+"name": "Chord Energy"
+},
+"CHRW": {
+"market": "US",
+"name": "C.H. Robinson"
+},
+"CHTR": {
+"market": "US",
+"name": "Charter Communications"
+},
+"CHWY": {
+"market": "US",
+"name": "Chewy"
+},
+"CHYM": {
+"market": "US",
+"name": "Chime Financial"
+},
+"CI": {
+"market": "US",
+"name": "Cigna"
+},
+"CIEN": {
+"market": "US",
+"name": "Ciena"
+},
+"CINF": {
+"market": "US",
+"name": "Cincinnati Financial"
+},
+"CL": {
+"market": "US",
+"name": "Colgate-Palmolive"
+},
+"CLF": {
+"market": "US",
+"name": "Cleveland-Cliffs"
+},
+"CLH": {
+"market": "US",
+"name": "Clean Harbors"
+},
+"CLNX.MC": {
+"market": "EU",
+"name": "Cellnex Telecom"
+},
+"CLX": {
+"market": "US",
+"name": "Clorox"
+},
+"CMC": {
+"market": "US",
+"name": "Commercial Metals"
+},
+"CMCSA": {
+"market": "US",
+"name": "Comcast"
+},
+"CME": {
+"market": "US",
+"name": "CME Group"
+},
+"CMG": {
+"market": "US",
+"name": "Chipotle Mexican Grill"
+},
+"CMI": {
+"market": "US",
+"name": "Cummins"
+},
+"CMS": {
+"market": "US",
+"name": "CMS Energy"
+},
+"CNA.L": {
+"market": "EU",
+"name": "Centrica"
+},
+"CNC": {
+"market": "US",
+"name": "Centene Corporation"
+},
+"CNH": {
+"market": "US",
+"name": "CNH Industrial"
+},
+"CNM": {
+"market": "US",
+"name": "Core & Main"
+},
+"CNO": {
+"market": "US",
+"name": "CNO Financial Group"
+},
+"CNP": {
+"market": "US",
+"name": "CenterPoint Energy"
+},
+"CNX": {
+"market": "US",
+"name": "CNX Resources"
+},
+"COF": {
+"market": "US",
+"name": "Capital One"
+},
+"COHR": {
+"market": "US",
+"name": "Coherent Corp."
+},
+"COIN": {
+"market": "US",
+"name": "Coinbase"
+},
+"COKE": {
+"market": "US",
+"name": "Coca-Cola Consolidated"
+},
+"COL.MC": {
+"market": "EU",
+"name": "Inmobiliaria Colonial"
+},
+"COLB": {
+"market": "US",
+"name": "Columbia Banking System"
+},
+"COLM": {
+"market": "US",
+"name": "Columbia Sportswear"
+},
+"CON.DE": {
+"market": "EU",
+"name": "Continental"
+},
+"COO": {
+"market": "US",
+"name": "Cooper Companies (The)"
+},
+"COP": {
+"market": "US",
+"name": "ConocoPhillips"
+},
+"COR": {
+"market": "US",
+"name": "Cencora"
+},
+"CORT": {
+"market": "US",
+"name": "Corcept Therapeutics"
+},
+"COST": {
+"market": "US",
+"name": "Costco"
+},
+"CPAY": {
+"market": "US",
+"name": "Corpay"
+},
+"CPG.L": {
+"market": "EU",
+"name": "Compass Group"
+},
+"CPRT": {
+"market": "US",
+"name": "Copart"
+},
+"CPT": {
+"market": "US",
+"name": "Camden Property Trust"
+},
+"CR": {
+"market": "US",
+"name": "Crane"
+},
+"CRBG": {
+"market": "US",
+"name": "Corebridge Financial"
+},
+"CRDA.L": {
+"market": "EU",
+"name": "Croda International"
+},
+"CRH": {
+"market": "US",
+"name": "CRH plc"
+},
+"CRL": {
+"market": "US",
+"name": "Charles River Laboratories"
+},
+"CRM": {
+"market": "US",
+"name": "Salesforce"
+},
+"CROX": {
+"market": "US",
+"name": "Crocs"
+},
+"CRS": {
+"market": "US",
+"name": "Carpenter Technology"
+},
+"CRUS": {
+"market": "US",
+"name": "Cirrus Logic"
+},
+"CRWD": {
+"market": "US",
+"name": "CrowdStrike"
+},
+"CS.PA": {
+"market": "EU",
+"name": "Axa"
+},
+"CSCO": {
+"market": "US",
+"name": "Cisco"
+},
+"CSGP": {
+"market": "US",
+"name": "CoStar Group"
+},
+"CSL": {
+"market": "US",
+"name": "Carlisle Companies"
+},
+"CSX": {
+"market": "US",
+"name": "CSX Corporation"
+},
+"CTAS": {
+"market": "US",
+"name": "Cintas"
+},
+"CTEC.L": {
+"market": "EU",
+"name": "Convatec"
+},
+"CTRE": {
+"market": "US",
+"name": "CareTrust REIT"
+},
+"CTSH": {
+"market": "US",
+"name": "Cognizant"
+},
+"CTVA": {
+"market": "US",
+"name": "Corteva"
+},
+"CUBE": {
+"market": "US",
+"name": "CubeSmart"
+},
+"CUZ": {
+"market": "US",
+"name": "Cousins Properties"
+},
+"CVLT": {
+"market": "US",
+"name": "CommVault Systems"
+},
+"CVNA": {
+"market": "US",
+"name": "Carvana"
+},
+"CVS": {
+"market": "US",
+"name": "CVS Health"
+},
+"CVX": {
+"market": "US",
+"name": "Chevron Corporation"
+},
+"CW": {
+"market": "US",
+"name": "Curtiss-Wright"
+},
+"CXT": {
+"market": "US",
+"name": "Crane NXT"
+},
+"CYTK": {
+"market": "US",
+"name": "Cytokinetics"
+},
+"D": {
+"market": "US",
+"name": "Dominion Energy"
+},
+"DAL": {
+"market": "US",
+"name": "Delta Air Lines"
+},
+"DAR": {
+"market": "US",
+"name": "Darling Ingredients"
+},
+"DASH": {
+"market": "US",
+"name": "DoorDash"
+},
+"DB1.DE": {
+"market": "EU",
+"name": "Deutsche Börse"
+},
+"DBK.DE": {
+"market": "EU",
+"name": "Deutsche Bank"
+},
+"DBX": {
+"market": "US",
+"name": "Dropbox"
+},
+"DCC.L": {
+"market": "EU",
+"name": "DCC Energy"
+},
+"DCI": {
+"market": "US",
+"name": "Donaldson Company"
+},
+"DD": {
+"market": "US",
+"name": "DuPont"
+},
+"DDOG": {
+"market": "US",
+"name": "Datadog"
+},
+"DE": {
+"market": "US",
+"name": "Deere & Company"
+},
+"DECK": {
+"market": "US",
+"name": "Deckers Brands"
+},
+"DELL": {
+"market": "US",
+"name": "Dell Technologies"
+},
+"DG": {
+"market": "US",
+"name": "Dollar General"
+},
+"DG.PA": {
+"market": "EU",
+"name": "Vinci SA"
+},
+"DGE.L": {
+"market": "EU",
+"name": "Diageo"
+},
+"DGX": {
+"market": "US",
+"name": "Quest Diagnostics"
+},
+"DHI": {
+"market": "US",
+"name": "D. R. Horton"
+},
+"DHL.DE": {
+"market": "EU",
+"name": "Deutsche Post"
+},
+"DHR": {
+"market": "US",
+"name": "Danaher Corporation"
+},
+"DINO": {
+"market": "US",
+"name": "HF Sinclair"
+},
+"DIS": {
+"market": "US",
+"name": "Walt Disney Company (The)"
+},
+"DKS": {
+"market": "US",
+"name": "Dick's Sporting Goods"
+},
+"DLB": {
+"market": "US",
+"name": "Dolby"
+},
+"DLR": {
+"market": "US",
+"name": "Digital Realty"
+},
+"DLTR": {
+"market": "US",
+"name": "Dollar Tree"
+},
+"DOC": {
+"market": "US",
+"name": "Healthpeak Properties"
+},
+"DOCN": {
+"market": "US",
+"name": "DigitalOcean"
+},
+"DOCS": {
+"market": "US",
+"name": "Doximity"
+},
+"DOCU": {
+"market": "US",
+"name": "Docusign"
+},
+"DOV": {
+"market": "US",
+"name": "Dover Corporation"
+},
+"DOW": {
+"market": "US",
+"name": "Dow Inc."
+},
+"DPLM.L": {
+"market": "EU",
+"name": "Diploma"
+},
+"DPZ": {
+"market": "US",
+"name": "Domino's"
+},
+"DRI": {
+"market": "US",
+"name": "Darden Restaurants"
+},
+"DSY.PA": {
+"market": "EU",
+"name": "Dassault Systèmes"
+},
+"DT": {
+"market": "US",
+"name": "Dynatrace"
+},
+"DTE": {
+"market": "US",
+"name": "DTE Energy"
+},
+"DTE.DE": {
+"market": "EU",
+"name": "Deutsche Telekom"
+},
+"DTG.DE": {
+"market": "EU",
+"name": "Daimler Truck"
+},
+"DTM": {
+"market": "US",
+"name": "DT Midstream"
+},
+"DUK": {
+"market": "US",
+"name": "Duke Energy"
+},
+"DUOL": {
+"market": "US",
+"name": "Duolingo"
+},
+"DVA": {
+"market": "US",
+"name": "DaVita"
+},
+"DVN": {
+"market": "US",
+"name": "Devon Energy"
+},
+"DXCM": {
+"market": "US",
+"name": "Dexcom"
+},
+"DY": {
+"market": "US",
+"name": "Dycom Industries"
+},
+"EAT": {
+"market": "US",
+"name": "Brinker International"
+},
+"EBAY": {
+"market": "US",
+"name": "eBay Inc."
+},
+"ECHO": {
+"market": "US",
+"name": "EchoStar"
+},
+"ECL": {
+"market": "US",
+"name": "Ecolab"
+},
+"ED": {
+"market": "US",
+"name": "Consolidated Edison"
+},
+"EDV.L": {
+"market": "EU",
+"name": "Endeavour Mining"
+},
+"EEFT": {
+"market": "US",
+"name": "Euronet Worldwide"
+},
+"EFX": {
+"market": "US",
+"name": "Equifax"
+},
+"EG": {
+"market": "US",
+"name": "Everest Group"
+},
+"EGP": {
+"market": "US",
+"name": "EastGroup Properties"
+},
+"EHC": {
+"market": "US",
+"name": "Encompass Health"
+},
+"EIX": {
+"market": "US",
+"name": "Edison International"
+},
+"EL": {
+"market": "US",
+"name": "Estée Lauder Companies (The)"
+},
+"EL.PA": {
+"market": "EU",
+"name": "EssilorLuxottica"
+},
+"ELAN": {
+"market": "US",
+"name": "Elanco"
+},
+"ELE.MC": {
+"market": "EU",
+"name": "Endesa"
+},
+"ELF": {
+"market": "US",
+"name": "e.l.f. Beauty"
+},
+"ELS": {
+"market": "US",
+"name": "Equity Lifestyle Properties"
+},
+"ELV": {
+"market": "US",
+"name": "Elevance Health"
+},
+"EME": {
+"market": "US",
+"name": "Emcor"
+},
+"EMR": {
+"market": "US",
+"name": "Emerson Electric"
+},
+"EN.PA": {
+"market": "EU",
+"name": "Bouygues"
+},
+"ENEL.MI": {
+"market": "EU",
+"name": "Enel"
+},
+"ENG.MC": {
+"market": "EU",
+"name": "Enagás"
+},
+"ENGI.PA": {
+"market": "EU",
+"name": "Engie"
+},
+"ENI.MI": {
+"market": "EU",
+"name": "Eni"
+},
+"ENR.DE": {
+"market": "EU",
+"name": "Siemens Energy"
+},
+"ENS": {
+"market": "US",
+"name": "EnerSys"
+},
+"ENSG": {
+"market": "US",
+"name": "Ensign Group"
+},
+"ENTG": {
+"market": "US",
+"name": "Entegris"
+},
+"ENX.PA": {
+"market": "EU",
+"name": "Euronext"
+},
+"EOAN.DE": {
+"market": "EU",
+"name": "E.ON"
+},
+"EOG": {
+"market": "US",
+"name": "EOG Resources"
+},
+"EPR": {
+"market": "US",
+"name": "EPR Properties"
+},
+"EQH": {
+"market": "US",
+"name": "Equitable Holdings"
+},
+"EQIX": {
+"market": "US",
+"name": "Equinix"
+},
+"EQT": {
+"market": "US",
+"name": "EQT Corporation"
+},
+"ERF.PA": {
+"market": "EU",
+"name": "Eurofins Scientific"
+},
+"ERIE": {
+"market": "US",
+"name": "Erie Indemnity"
+},
+"ES": {
+"market": "US",
+"name": "Eversource Energy"
+},
+"ESAB": {
+"market": "US",
+"name": "ESAB"
+},
+"ESNT": {
+"market": "US",
+"name": "Essent Group Ltd."
+},
+"ESS": {
+"market": "US",
+"name": "Essex Property Trust"
+},
+"ETN": {
+"market": "US",
+"name": "Eaton Corporation"
+},
+"ETR": {
+"market": "US",
+"name": "Entergy"
+},
+"EVR": {
+"market": "US",
+"name": "Evercore"
+},
+"EVRG": {
+"market": "US",
+"name": "Evergy"
+},
+"EW": {
+"market": "US",
+"name": "Edwards Lifesciences"
+},
+"EWBC": {
+"market": "US",
+"name": "East West Bancorp"
+},
+"EXC": {
+"market": "US",
+"name": "Exelon"
+},
+"EXE": {
+"market": "US",
+"name": "Expand Energy"
+},
+"EXEL": {
+"market": "US",
+"name": "Exelixis"
+},
+"EXLS": {
+"market": "US",
+"name": "EXL Service"
+},
+"EXP": {
+"market": "US",
+"name": "Eagle Materials"
+},
+"EXPD": {
+"market": "US",
+"name": "Expeditors International"
+},
+"EXPE": {
+"market": "US",
+"name": "Expedia Group"
+},
+"EXPN.L": {
+"market": "EU",
+"name": "Experian"
+},
+"EXPO": {
+"market": "US",
+"name": "Exponent, Inc."
+},
+"EXR": {
+"market": "US",
+"name": "Extra Space Storage"
+},
+"EZJ.L": {
+"market": "EU",
+"name": "EasyJet"
+},
+"F": {
+"market": "US",
+"name": "Ford Motor Company"
+},
+"FAF": {
+"market": "US",
+"name": "First American Financial Corporation"
+},
+"FANG": {
+"market": "US",
+"name": "Diamondback Energy"
+},
+"FAST": {
+"market": "US",
+"name": "Fastenal"
+},
+"FBIN": {
+"market": "US",
+"name": "Fortune Brands Innovations"
+},
+"FCFS": {
+"market": "US",
+"name": "FirstCash"
+},
+"FCIT.L": {
+"market": "EU",
+"name": "F & C Investment Trust"
+},
+"FCN": {
+"market": "US",
+"name": "FTI Consulting"
+},
+"FCX": {
+"market": "US",
+"name": "Freeport-McMoRan"
+},
+"FDR.MC": {
+"market": "EU",
+"name": "Fluidra"
+},
+"FDS": {
+"market": "US",
+"name": "FactSet"
+},
+"FDX": {
+"market": "US",
+"name": "FedEx"
+},
+"FDXF": {
+"market": "US",
+"name": "FedEx Freight"
+},
+"FE": {
+"market": "US",
+"name": "FirstEnergy"
+},
+"FER.MC": {
+"market": "EU",
+"name": "Ferrovial"
+},
+"FERG": {
+"market": "US",
+"name": "Ferguson Enterprises"
+},
+"FFIN": {
+"market": "US",
+"name": "First Financial Bankshares"
+},
+"FFIV": {
+"market": "US",
+"name": "F5, Inc."
+},
+"FGR.PA": {
+"market": "EU",
+"name": "Eiffage"
+},
+"FHI": {
+"market": "US",
+"name": "Federated Hermes"
+},
+"FHN": {
+"market": "US",
+"name": "First Horizon"
+},
+"FICO": {
+"market": "US",
+"name": "Fair Isaac"
+},
+"FIS": {
+"market": "US",
+"name": "Fidelity National Information Services"
+},
+"FISV": {
+"market": "US",
+"name": "Fiserv"
+},
+"FITB": {
+"market": "US",
+"name": "Fifth Third Bancorp"
+},
+"FIVE": {
+"market": "US",
+"name": "Five Below"
+},
+"FIX": {
+"market": "US",
+"name": "Comfort Systems USA"
+},
+"FLEX": {
+"market": "US",
+"name": "Flex Ltd."
+},
+"FLG": {
+"market": "US",
+"name": "Flagstar Bank"
+},
+"FLR": {
+"market": "US",
+"name": "Fluor"
+},
+"FLS": {
+"market": "US",
+"name": "Flowserve"
+},
+"FME.DE": {
+"market": "EU",
+"name": "Fresenius Medical Care"
+},
+"FN": {
+"market": "US",
+"name": "Fabrinet"
+},
+"FNB": {
+"market": "US",
+"name": "FNB Corporation"
+},
+"FND": {
+"market": "US",
+"name": "Floor & Decor"
+},
+"FNF": {
+"market": "US",
+"name": "Fidelity National Financial"
+},
+"FORM": {
+"market": "US",
+"name": "FormFactor"
+},
+"FOUR": {
+"market": "US",
+"name": "Shift4"
+},
+"FOX": {
+"market": "US",
+"name": "Fox Corporation (Class B)"
+},
+"FOXA": {
+"market": "US",
+"name": "Fox Corporation (Class A)"
+},
+"FR": {
+"market": "US",
+"name": "First Industrial Realty Trust"
+},
+"FRE.DE": {
+"market": "EU",
+"name": "Fresenius"
+},
+"FRES.L": {
+"market": "EU",
+"name": "Fresnillo plc"
+},
+"FRT": {
+"market": "US",
+"name": "Federal Realty Investment Trust"
+},
+"FSLR": {
+"market": "US",
+"name": "First Solar"
+},
+"FTI": {
+"market": "US",
+"name": "TechnipFMC"
+},
+"FTNT": {
+"market": "US",
+"name": "Fortinet"
+},
+"FTV": {
+"market": "US",
+"name": "Fortive"
+},
+"G": {
+"market": "US",
+"name": "Genpact"
+},
+"G1A.DE": {
+"market": "EU",
+"name": "GEA Group"
+},
+"G24.DE": {
+"market": "EU",
+"name": "Scout24"
+},
+"GAP": {
+"market": "US",
+"name": "Gap Inc."
+},
+"GATX": {
+"market": "US",
+"name": "GATX"
+},
+"GAW.L": {
+"market": "EU",
+"name": "Games Workshop"
+},
+"GBCI": {
+"market": "US",
+"name": "Glacier Bancorp"
+},
+"GD": {
+"market": "US",
+"name": "General Dynamics"
+},
+"GDDY": {
+"market": "US",
+"name": "GoDaddy"
+},
+"GE": {
+"market": "US",
+"name": "GE Aerospace"
+},
+"GEF": {
+"market": "US",
+"name": "Greif, Inc."
+},
+"GEHC": {
+"market": "US",
+"name": "GE HealthCare"
+},
+"GEN": {
+"market": "US",
+"name": "Gen Digital"
+},
+"GEV": {
+"market": "US",
+"name": "GE Vernova"
+},
+"GGG": {
+"market": "US",
+"name": "Graco Inc."
+},
+"GHC": {
+"market": "US",
+"name": "Graham Holdings"
+},
+"GILD": {
+"market": "US",
+"name": "Gilead Sciences"
+},
+"GIS": {
+"market": "US",
+"name": "General Mills"
+},
+"GKOS": {
+"market": "US",
+"name": "Glaukos"
+},
+"GL": {
+"market": "US",
+"name": "Globe Life"
+},
+"GLD": {
+"market": "ETF",
+"name": "Oro"
+},
+"GLE.PA": {
+"market": "EU",
+"name": "Société Générale"
+},
+"GLEN.L": {
+"market": "EU",
+"name": "Glencore"
+},
+"GLPI": {
+"market": "US",
+"name": "Gaming and Leisure Properties"
+},
+"GLW": {
+"market": "US",
+"name": "Corning Inc."
+},
+"GM": {
+"market": "US",
+"name": "General Motors"
+},
+"GME": {
+"market": "US",
+"name": "GameStop"
+},
+"GMED": {
+"market": "US",
+"name": "Globus Medical"
+},
+"GNRC": {
+"market": "US",
+"name": "Generac"
+},
+"GNTX": {
+"market": "US",
+"name": "Gentex"
+},
+"GOOG": {
+"market": "US",
+"name": "Alphabet Inc. (Class C)"
+},
+"GOOGL": {
+"market": "US",
+"name": "Alphabet Inc. (Class A)"
+},
+"GPC": {
+"market": "US",
+"name": "Genuine Parts Company"
+},
+"GPK": {
+"market": "US",
+"name": "Graphic Packaging"
+},
+"GPN": {
+"market": "US",
+"name": "Global Payments"
+},
+"GRF.MC": {
+"market": "EU",
+"name": "Grifols"
+},
+"GRMN": {
+"market": "US",
+"name": "Garmin"
+},
+"GS": {
+"market": "US",
+"name": "Goldman Sachs"
+},
+"GSK.L": {
+"market": "EU",
+"name": "GSK plc"
+},
+"GWRE": {
+"market": "US",
+"name": "Guidewire Software"
+},
+"GWW": {
+"market": "US",
+"name": "W. W. Grainger"
+},
+"GXO": {
+"market": "US",
+"name": "GXO Logistics"
+},
+"H": {
+"market": "US",
+"name": "Hyatt"
+},
+"HAE": {
+"market": "US",
+"name": "Haemonetics"
+},
+"HAL": {
+"market": "US",
+"name": "Halliburton"
+},
+"HALO": {
+"market": "US",
+"name": "Halozyme"
+},
+"HAS": {
+"market": "US",
+"name": "Hasbro"
+},
+"HBAN": {
+"market": "US",
+"name": "Huntington Bancshares"
+},
+"HCA": {
+"market": "US",
+"name": "HCA Healthcare"
+},
+"HD": {
+"market": "US",
+"name": "Home Depot (The)"
+},
+"HEI.DE": {
+"market": "EU",
+"name": "Heidelberg Materials"
+},
+"HEN3.DE": {
+"market": "EU",
+"name": "Henkel"
+},
+"HGV": {
+"market": "US",
+"name": "Hilton Grand Vacations"
+},
+"HIG": {
+"market": "US",
+"name": "Hartford (The)"
+},
+"HII": {
+"market": "US",
+"name": "Huntington Ingalls Industries"
+},
+"HIMS": {
+"market": "US",
+"name": "Hims & Hers Health"
+},
+"HL": {
+"market": "US",
+"name": "Hecla Mining"
+},
+"HLI": {
+"market": "US",
+"name": "Houlihan Lokey"
+},
+"HLMA.L": {
+"market": "EU",
+"name": "Halma plc"
+},
+"HLN.L": {
+"market": "EU",
+"name": "Haleon"
+},
+"HLNE": {
+"market": "US",
+"name": "Hamilton Lane"
+},
+"HLT": {
+"market": "US",
+"name": "Hilton Worldwide"
+},
+"HNR1.DE": {
+"market": "EU",
+"name": "Hannover Re"
+},
+"HO.PA": {
+"market": "EU",
+"name": "Thales"
+},
+"HOG": {
+"market": "US",
+"name": "Harley-Davidson"
+},
+"HOMB": {
+"market": "US",
+"name": "Home BancShares"
+},
+"HON": {
+"market": "US",
+"name": "Honeywell Technologies"
+},
+"HONA": {
+"market": "US",
+"name": "Honeywell Aerospace"
+},
+"HOOD": {
+"market": "US",
+"name": "Robinhood Markets"
+},
+"HPE": {
+"market": "US",
+"name": "Hewlett Packard Enterprise"
+},
+"HPQ": {
+"market": "US",
+"name": "HP Inc."
+},
+"HQY": {
+"market": "US",
+"name": "HealthEquity"
+},
+"HR": {
+"market": "US",
+"name": "Healthcare Realty Trust"
+},
+"HRB": {
+"market": "US",
+"name": "H&R Block"
+},
+"HRL": {
+"market": "US",
+"name": "Hormel Foods"
+},
+"HSBA.L": {
+"market": "EU",
+"name": "HSBC"
+},
+"HSIC": {
+"market": "US",
+"name": "Henry Schein"
+},
+"HST": {
+"market": "US",
+"name": "Host Hotels & Resorts"
+},
+"HSX.L": {
+"market": "EU",
+"name": "Hiscox"
+},
+"HSY": {
+"market": "US",
+"name": "Hershey Company (The)"
+},
+"HUBB": {
+"market": "US",
+"name": "Hubbell Incorporated"
+},
+"HUBS": {
+"market": "US",
+"name": "HubSpot"
+},
+"HUM": {
+"market": "US",
+"name": "Humana"
+},
+"HWC": {
+"market": "US",
+"name": "Hancock Whitney"
+},
+"HWDN.L": {
+"market": "EU",
+"name": "Howdens Joinery"
+},
+"HWM": {
+"market": "US",
+"name": "Howmet Aerospace"
+},
+"HXL": {
+"market": "US",
+"name": "Hexcel"
+},
+"HZN": {
+"market": "US",
+"name": "Bright Horizon Energy Corporation"
+},
+"IAG.L": {
+"market": "EU",
+"name": "International Airlines Group"
+},
+"IAG.MC": {
+"market": "EU",
+"name": "International Airlines Group"
+},
+"IAU": {
+"market": "ETF",
+"name": "Oro"
+},
+"IBE.MC": {
+"market": "EU",
+"name": "Iberdrola"
+},
+"IBKR": {
+"market": "US",
+"name": "Interactive Brokers"
+},
+"IBM": {
+"market": "US",
+"name": "IBM"
+},
+"IBOC": {
+"market": "US",
+"name": "Intl Bancshares Corp"
+},
+"ICE": {
+"market": "US",
+"name": "Intercontinental Exchange"
+},
+"ICG.L": {
+"market": "EU",
+"name": "ICG"
+},
+"IDA": {
+"market": "US",
+"name": "Idacorp"
+},
+"IDCC": {
+"market": "US",
+"name": "InterDigital"
+},
+"IDR.MC": {
+"market": "EU",
+"name": "Indra"
+},
+"IDXX": {
+"market": "US",
+"name": "Idexx Laboratories"
+},
+"IEF": {
+"market": "ETF",
+"name": "Bonos EE. UU. 7-10 años"
+},
+"IESC": {
+"market": "US",
+"name": "IES Holdings"
+},
+"IEX": {
+"market": "US",
+"name": "IDEX Corporation"
+},
+"IFF": {
+"market": "US",
+"name": "International Flavors & Fragrances"
+},
+"IFX.DE": {
+"market": "EU",
+"name": "Infineon Technologies"
+},
+"IGG.L": {
+"market": "EU",
+"name": "IG Group"
+},
+"IHG.L": {
+"market": "EU",
+"name": "IHG Hotels & Resorts"
+},
+"III.L": {
+"market": "EU",
+"name": "3i"
+},
+"ILMN": {
+"market": "US",
+"name": "Illumina, Inc."
+},
+"IMB.L": {
+"market": "EU",
+"name": "Imperial Brands"
+},
+"IMI.L": {
+"market": "EU",
+"name": "IMI"
+},
+"INCY": {
+"market": "US",
+"name": "Incyte"
+},
+"INF.L": {
+"market": "EU",
+"name": "Informa"
+},
+"INGA.AS": {
+"market": "EU",
+"name": "ING Group"
+},
+"INGR": {
+"market": "US",
+"name": "Ingredion"
+},
+"INTC": {
+"market": "US",
+"name": "Intel"
+},
+"INTU": {
+"market": "US",
+"name": "Intuit"
+},
+"INVH": {
+"market": "US",
+"name": "Invitation Homes"
+},
+"INVP.L": {
+"market": "EU",
+"name": "Investec"
+},
+"IP": {
+"market": "US",
+"name": "International Paper"
+},
+"IPGP": {
+"market": "US",
+"name": "IPG Photonics"
+},
+"IQV": {
+"market": "US",
+"name": "IQVIA"
+},
+"IR": {
+"market": "US",
+"name": "Ingersoll Rand"
+},
+"IRM": {
+"market": "US",
+"name": "Iron Mountain"
+},
+"IRT": {
+"market": "US",
+"name": "Independence Realty Trust"
+},
+"ISP.MI": {
+"market": "EU",
+"name": "Intesa Sanpaolo"
+},
+"ISRG": {
+"market": "US",
+"name": "Intuitive Surgical"
+},
+"IT": {
+"market": "US",
+"name": "Gartner"
+},
+"ITA": {
+"market": "ETF",
+"name": "Defensa y aeroespacial"
+},
+"ITH.L": {
+"market": "EU",
+"name": "Ithaca Energy"
+},
+"ITRK.L": {
+"market": "EU",
+"name": "Intertek"
+},
+"ITT": {
+"market": "US",
+"name": "ITT Inc."
+},
+"ITW": {
+"market": "US",
+"name": "Illinois Tool Works"
+},
+"ITX.MC": {
+"market": "EU",
+"name": "Inditex"
+},
+"IVZ": {
+"market": "US",
+"name": "Invesco"
+},
+"IWM": {
+"market": "ETF",
+"name": "Russell 2000"
+},
+"J": {
+"market": "US",
+"name": "Jacobs Solutions"
+},
+"JAZZ": {
+"market": "US",
+"name": "Jazz Pharmaceuticals"
+},
+"JBHT": {
+"market": "US",
+"name": "J.B. Hunt"
+},
+"JBL": {
+"market": "US",
+"name": "Jabil"
+},
+"JCI": {
+"market": "US",
+"name": "Johnson Controls"
+},
+"JD.L": {
+"market": "EU",
+"name": "JD Sports"
+},
+"JEF": {
+"market": "US",
+"name": "Jefferies"
+},
+"JHX": {
+"market": "US",
+"name": "James Hardie Industries"
+},
+"JKHY": {
+"market": "US",
+"name": "Jack Henry & Associates"
+},
+"JLL": {
+"market": "US",
+"name": "Jones Lang LaSalle"
+},
+"JNJ": {
+"market": "US",
+"name": "Johnson & Johnson"
+},
+"JPM": {
+"market": "US",
+"name": "JPMorgan Chase"
+},
+"KBH": {
+"market": "US",
+"name": "KB Home"
+},
+"KBR": {
+"market": "US",
+"name": "KBR, Inc."
+},
+"KD": {
+"market": "US",
+"name": "Kyndryl"
+},
+"KDP": {
+"market": "US",
+"name": "Keurig Dr Pepper"
+},
+"KER.PA": {
+"market": "EU",
+"name": "Kering"
+},
+"KEX": {
+"market": "US",
+"name": "Kirby Corporation"
+},
+"KEY": {
+"market": "US",
+"name": "KeyCorp"
+},
+"KEYS": {
+"market": "US",
+"name": "Keysight Technologies"
+},
+"KGF.L": {
+"market": "EU",
+"name": "Kingfisher plc"
+},
+"KHC": {
+"market": "US",
+"name": "Kraft Heinz"
+},
+"KIM": {
+"market": "US",
+"name": "Kimco Realty"
+},
+"KKR": {
+"market": "US",
+"name": "KKR & Co."
+},
+"KLAC": {
+"market": "US",
+"name": "KLA Corporation"
+},
+"KMB": {
+"market": "US",
+"name": "Kimberly-Clark"
+},
+"KMI": {
+"market": "US",
+"name": "Kinder Morgan"
+},
+"KNF": {
+"market": "US",
+"name": "Knife River Corporation"
+},
+"KNSL": {
+"market": "US",
+"name": "Kinsale Capital Group"
+},
+"KNX": {
+"market": "US",
+"name": "Knight-Swift"
+},
+"KO": {
+"market": "US",
+"name": "Coca-Cola Company (The)"
+},
+"KR": {
+"market": "US",
+"name": "Kroger"
+},
+"KRC": {
+"market": "US",
+"name": "Kilroy Realty Corp"
+},
+"KRG": {
+"market": "US",
+"name": "Kite Realty Group Trust"
+},
+"KRYS": {
+"market": "US",
+"name": "Krystal Biotech"
+},
+"KTOS": {
+"market": "US",
+"name": "Kratos Defense & Security Solutions"
+},
+"L": {
+"market": "US",
+"name": "Loews Corporation"
+},
+"LAD": {
+"market": "US",
+"name": "Lithia Motors"
+},
+"LAMR": {
+"market": "US",
+"name": "Lamar Advertising Company"
+},
+"LAND.L": {
+"market": "EU",
+"name": "Land Securities"
+},
+"LDOS": {
+"market": "US",
+"name": "Leidos"
+},
+"LEA": {
+"market": "US",
+"name": "Lear"
+},
+"LECO": {
+"market": "US",
+"name": "Lincoln Electric"
+},
+"LEN": {
+"market": "US",
+"name": "Lennar"
+},
+"LFUS": {
+"market": "US",
+"name": "Littelfuse"
+},
+"LGEN.L": {
+"market": "EU",
+"name": "Legal & General"
+},
+"LH": {
+"market": "US",
+"name": "Labcorp"
+},
+"LHX": {
+"market": "US",
+"name": "L3Harris"
+},
+"LII": {
+"market": "US",
+"name": "Lennox International"
+},
+"LIN": {
+"market": "US",
+"name": "Linde plc"
+},
+"LITE": {
+"market": "US",
+"name": "Lumentum"
+},
+"LIVN": {
+"market": "US",
+"name": "LivaNova"
+},
+"LLOY.L": {
+"market": "EU",
+"name": "Lloyds Banking Group"
+},
+"LLY": {
+"market": "US",
+"name": "Lilly (Eli)"
+},
+"LMP.L": {
+"market": "EU",
+"name": "LondonMetric Property"
+},
+"LMT": {
+"market": "US",
+"name": "Lockheed Martin"
+},
+"LNT": {
+"market": "US",
+"name": "Alliant Energy"
+},
+"LNTH": {
+"market": "US",
+"name": "Lantheus Holdings"
+},
+"LOG.MC": {
+"market": "EU",
+"name": "Logista"
+},
+"LOPE": {
+"market": "US",
+"name": "Grand Canyon Education"
+},
+"LOW": {
+"market": "US",
+"name": "Lowe's"
+},
+"LPX": {
+"market": "US",
+"name": "Louisiana-Pacific"
+},
+"LR.PA": {
+"market": "EU",
+"name": "Legrand"
+},
+"LRCX": {
+"market": "US",
+"name": "Lam Research"
+},
+"LSCC": {
+"market": "US",
+"name": "Lattice Semiconductor"
+},
+"LSEG.L": {
+"market": "EU",
+"name": "London Stock Exchange Group"
+},
+"LSTR": {
+"market": "US",
+"name": "Landstar System"
+},
+"LULU": {
+"market": "US",
+"name": "Lululemon Athletica"
+},
+"LUV": {
+"market": "US",
+"name": "Southwest Airlines"
+},
+"LVS": {
+"market": "US",
+"name": "Las Vegas Sands"
+},
+"LYB": {
+"market": "US",
+"name": "LyondellBasell"
+},
+"LYV": {
+"market": "US",
+"name": "Live Nation Entertainment"
+},
+"M": {
+"market": "US",
+"name": "Macy's"
+},
+"MA": {
+"market": "US",
+"name": "Mastercard"
+},
+"MAA": {
+"market": "US",
+"name": "Mid-America Apartment Communities"
+},
+"MANH": {
+"market": "US",
+"name": "Manhattan Associates"
+},
+"MAP.MC": {
+"market": "EU",
+"name": "Mapfre"
+},
+"MAR": {
+"market": "US",
+"name": "Marriott International"
+},
+"MAS": {
+"market": "US",
+"name": "Masco"
+},
+"MAT": {
+"market": "US",
+"name": "Mattel"
+},
+"MBG.DE": {
+"market": "EU",
+"name": "Mercedes-Benz Group"
+},
+"MC.PA": {
+"market": "EU",
+"name": "LVMH Moët Hennessy Louis Vuitton"
+},
+"MCD": {
+"market": "US",
+"name": "McDonald's"
+},
+"MCHP": {
+"market": "US",
+"name": "Microchip Technology"
+},
+"MCK": {
+"market": "US",
+"name": "McKesson"
+},
+"MCO": {
+"market": "US",
+"name": "Moody's Corporation"
+},
+"MDLZ": {
+"market": "US",
+"name": "Mondelez International"
+},
+"MDT": {
+"market": "US",
+"name": "Medtronic"
+},
+"MEDP": {
+"market": "US",
+"name": "Medpace"
+},
+"MET": {
+"market": "US",
+"name": "MetLife"
+},
+"META": {
+"market": "US",
+"name": "Meta Platforms"
+},
+"MGM": {
+"market": "US",
+"name": "MGM Resorts"
+},
+"MIDD": {
+"market": "US",
+"name": "Middleby"
+},
+"MKC": {
+"market": "US",
+"name": "McCormick & Company"
+},
+"MKS.L": {
+"market": "EU",
+"name": "Marks & Spencer"
+},
+"MKSI": {
+"market": "US",
+"name": "MKS Inc.[18]"
+},
+"ML.PA": {
+"market": "EU",
+"name": "Michelin"
+},
+"MLI": {
+"market": "US",
+"name": "Mueller Industries"
+},
+"MLM": {
+"market": "US",
+"name": "Martin Marietta Materials"
+},
+"MMM": {
+"market": "US",
+"name": "3M"
+},
+"MMS": {
+"market": "US",
+"name": "Maximus Inc."
+},
+"MNG.L": {
+"market": "EU",
+"name": "M&G"
+},
+"MNST": {
+"market": "US",
+"name": "Monster Beverage"
+},
+"MO": {
+"market": "US",
+"name": "Altria"
+},
+"MOG-A": {
+"market": "US",
+"name": "Moog Inc."
+},
+"MOH": {
+"market": "US",
+"name": "Molina Healthcare"
+},
+"MORN": {
+"market": "US",
+"name": "Morningstar, Inc."
+},
+"MOS": {
+"market": "US",
+"name": "Mosaic Company (The)"
+},
+"MP": {
+"market": "US",
+"name": "MP Materials"
+},
+"MPC": {
+"market": "US",
+"name": "Marathon Petroleum"
+},
+"MPWR": {
+"market": "US",
+"name": "Monolithic Power Systems"
+},
+"MRK": {
+"market": "US",
+"name": "Merck & Co."
+},
+"MRK.DE": {
+"market": "EU",
+"name": "Merck"
+},
+"MRL.MC": {
+"market": "EU",
+"name": "Merlin Properties"
+},
+"MRNA": {
+"market": "US",
+"name": "Moderna"
+},
+"MRO.L": {
+"market": "EU",
+"name": "Melrose Industries"
+},
+"MRSH": {
+"market": "US",
+"name": "Marsh McLennan"
+},
+"MRVL": {
+"market": "US",
+"name": "Marvell Technology"
+},
+"MS": {
+"market": "US",
+"name": "Morgan Stanley"
+},
+"MSA": {
+"market": "US",
+"name": "MSA Safety"
+},
+"MSCI": {
+"market": "US",
+"name": "MSCI"
+},
+"MSFT": {
+"market": "US",
+"name": "Microsoft"
+},
+"MSI": {
+"market": "US",
+"name": "Motorola Solutions"
+},
+"MSM": {
+"market": "US",
+"name": "MSC Industrial Direct"
+},
+"MT.AS": {
+"market": "EU",
+"name": "ArcelorMittal"
+},
+"MTB": {
+"market": "US",
+"name": "M&T Bank"
+},
+"MTD": {
+"market": "US",
+"name": "Mettler Toledo"
+},
+"MTDR": {
+"market": "US",
+"name": "Matador Resources"
+},
+"MTG": {
+"market": "US",
+"name": "MGIC Investment Corporation"
+},
+"MTLN.L": {
+"market": "EU",
+"name": "Metlen Energy & Metals"
+},
+"MTN": {
+"market": "US",
+"name": "Vail Resorts"
+},
+"MTS.MC": {
+"market": "EU",
+"name": "ArcelorMittal"
+},
+"MTSI": {
+"market": "US",
+"name": "MACOM Technology Solutions"
+},
+"MTX.DE": {
+"market": "EU",
+"name": "MTU Aero Engines"
+},
+"MTZ": {
+"market": "US",
+"name": "MasTec"
+},
+"MU": {
+"market": "US",
+"name": "Micron Technology"
+},
+"MUR": {
+"market": "US",
+"name": "Murphy Oil"
+},
+"MUSA": {
+"market": "US",
+"name": "Murphy USA"
+},
+"MUV2.DE": {
+"market": "EU",
+"name": "Munich Re"
+},
+"MZTI": {
+"market": "US",
+"name": "The Marzetti Company"
+},
+"NBIX": {
+"market": "US",
+"name": "Neurocrine Biosciences"
+},
+"NCLH": {
+"market": "US",
+"name": "Norwegian Cruise Line Holdings"
+},
+"NDA-FI.HE": {
+"market": "EU",
+"name": "Nordea"
+},
+"NDAQ": {
+"market": "US",
+"name": "Nasdaq, Inc."
+},
+"NDSN": {
+"market": "US",
+"name": "Nordson Corporation"
+},
+"NEE": {
+"market": "US",
+"name": "NextEra Energy"
+},
+"NEM": {
+"market": "US",
+"name": "Newmont"
+},
+"NEU": {
+"market": "US",
+"name": "NewMarket Corporation"
+},
+"NFG": {
+"market": "US",
+"name": "National Fuel Gas"
+},
+"NFLX": {
+"market": "US",
+"name": "Netflix"
+},
+"NG.L": {
+"market": "EU",
+"name": "National Grid plc"
+},
+"NI": {
+"market": "US",
+"name": "NiSource"
+},
+"NJR": {
+"market": "US",
+"name": "New Jersey Resources"
+},
+"NKE": {
+"market": "US",
+"name": "Nike, Inc."
+},
+"NLY": {
+"market": "US",
+"name": "Annaly Capital Management"
+},
+"NNN": {
+"market": "US",
+"name": "NNN Reit"
+},
+"NOC": {
+"market": "US",
+"name": "Northrop Grumman"
+},
+"NOKIA.HE": {
+"market": "EU",
+"name": "Nokia"
+},
+"NOV": {
+"market": "US",
+"name": "NOV Inc."
+},
+"NOVO-B.CO": {
+"market": "EU",
+"name": "NOVO-B.CO"
+},
+"NOVT": {
+"market": "US",
+"name": "Novanta"
+},
+"NOW": {
+"market": "US",
+"name": "ServiceNow"
+},
+"NRG": {
+"market": "US",
+"name": "NRG Energy"
+},
+"NSC": {
+"market": "US",
+"name": "Norfolk Southern"
+},
+"NTAP": {
+"market": "US",
+"name": "NetApp"
+},
+"NTGY.MC": {
+"market": "EU",
+"name": "Naturgy"
+},
+"NTNX": {
+"market": "US",
+"name": "Nutanix"
+},
+"NTRS": {
+"market": "US",
+"name": "Northern Trust"
+},
+"NUE": {
+"market": "US",
+"name": "Nucor"
+},
+"NVDA": {
+"market": "US",
+"name": "Nvidia"
+},
+"NVR": {
+"market": "US",
+"name": "NVR, Inc."
+},
+"NVST": {
+"market": "US",
+"name": "Envista Holdings"
+},
+"NVT": {
+"market": "US",
+"name": "nVent Electric plc"
+},
+"NWG.L": {
+"market": "EU",
+"name": "NatWest Group"
+},
+"NWS": {
+"market": "US",
+"name": "News Corp (Class B)"
+},
+"NWSA": {
+"market": "US",
+"name": "News Corp (Class A)"
+},
+"NXPI": {
+"market": "US",
+"name": "NXP Semiconductors"
+},
+"NXST": {
+"market": "US",
+"name": "Nexstar Media Group"
+},
+"NXT": {
+"market": "US",
+"name": "Nextpower"
+},
+"NXT.L": {
+"market": "EU",
+"name": "Next plc"
+},
+"NYT": {
+"market": "US",
+"name": "New York Times Company"
+},
+"O": {
+"market": "US",
+"name": "Realty Income"
+},
+"OC": {
+"market": "US",
+"name": "Owens Corning"
+},
+"ODFL": {
+"market": "US",
+"name": "Old Dominion"
+},
+"OGE": {
+"market": "US",
+"name": "OGE Energy"
+},
+"OGS": {
+"market": "US",
+"name": "One Gas"
+},
+"OHI": {
+"market": "US",
+"name": "Omega Healthcare Investors"
+},
+"OKE": {
+"market": "US",
+"name": "Oneok"
+},
+"OKTA": {
+"market": "US",
+"name": "Okta, Inc."
+},
+"OLED": {
+"market": "US",
+"name": "Universal Display"
+},
+"OLLI": {
+"market": "US",
+"name": "Ollie's Bargain Outlet"
+},
+"OMC": {
+"market": "US",
+"name": "Omnicom Group"
+},
+"ON": {
+"market": "US",
+"name": "ON Semiconductor"
+},
+"ONB": {
+"market": "US",
+"name": "Old National Bank"
+},
+"ONTO": {
+"market": "US",
+"name": "Onto Innovation"
+},
+"OPCH": {
+"market": "US",
+"name": "Option Care Health"
+},
+"OR.PA": {
+"market": "EU",
+"name": "L'Oréal"
+},
+"ORA": {
+"market": "US",
+"name": "Ormat Technologies"
+},
+"ORA.PA": {
+"market": "EU",
+"name": "Orange"
+},
+"ORCL": {
+"market": "US",
+"name": "Oracle Corporation"
+},
+"ORI": {
+"market": "US",
+"name": "Old Republic International"
+},
+"ORLY": {
+"market": "US",
+"name": "O'Reilly Automotive"
+},
+"OSK": {
+"market": "US",
+"name": "Oshkosh"
+},
+"OTIS": {
+"market": "US",
+"name": "Otis Worldwide"
+},
+"OVV": {
+"market": "US",
+"name": "Ovintiv"
+},
+"OXY": {
+"market": "US",
+"name": "Occidental Petroleum"
+},
+"OZK": {
+"market": "US",
+"name": "Bank OZK"
+},
+"P": {
+"market": "US",
+"name": "Everpure"
+},
+"PAG": {
+"market": "US",
+"name": "Penske Automotive Group"
+},
+"PAH3.DE": {
+"market": "EU",
+"name": "Porsche SE"
+},
+"PANW": {
+"market": "US",
+"name": "Palo Alto Networks"
+},
+"PATH": {
+"market": "US",
+"name": "UiPath"
+},
+"PAYC": {
+"market": "US",
+"name": "Paycom"
+},
+"PAYX": {
+"market": "US",
+"name": "Paychex"
+},
+"PB": {
+"market": "US",
+"name": "Prosperity Bancshares"
+},
+"PBF": {
+"market": "US",
+"name": "PBF Energy"
+},
+"PCAR": {
+"market": "US",
+"name": "Paccar"
+},
+"PCG": {
+"market": "US",
+"name": "PG&E Corporation"
+},
+"PCT.L": {
+"market": "EU",
+"name": "Polar Capital Technology Trust"
+},
+"PCTY": {
+"market": "US",
+"name": "Paylocity"
+},
+"PEG": {
+"market": "US",
+"name": "Public Service Enterprise Group"
+},
+"PEGA": {
+"market": "US",
+"name": "Pegasystems"
+},
+"PEN": {
+"market": "US",
+"name": "Penumbra, Inc."
+},
+"PEP": {
+"market": "US",
+"name": "PepsiCo"
+},
+"PFE": {
+"market": "US",
+"name": "Pfizer"
+},
+"PFG": {
+"market": "US",
+"name": "Principal Financial Group"
+},
+"PFGC": {
+"market": "US",
+"name": "Performance Food Group"
+},
+"PG": {
+"market": "US",
+"name": "Procter & Gamble"
+},
+"PGR": {
+"market": "US",
+"name": "Progressive Corporation"
+},
+"PH": {
+"market": "US",
+"name": "Parker Hannifin"
+},
+"PHM": {
+"market": "US",
+"name": "PulteGroup"
+},
+"PII": {
+"market": "US",
+"name": "Polaris"
+},
+"PINS": {
+"market": "US",
+"name": "Pinterest"
+},
+"PK": {
+"market": "US",
+"name": "Park Hotels & Resorts"
+},
+"PKG": {
+"market": "US",
+"name": "Packaging Corporation of America"
+},
+"PLD": {
+"market": "US",
+"name": "Prologis"
+},
+"PLNT": {
+"market": "US",
+"name": "Planet Fitness"
+},
+"PLTR": {
+"market": "US",
+"name": "Palantir Technologies"
+},
+"PM": {
+"market": "US",
+"name": "Philip Morris International"
+},
+"PNC": {
+"market": "US",
+"name": "PNC Financial Services"
+},
+"PNFP": {
+"market": "US",
+"name": "Pinnacle Financial Partners"
+},
+"PNR": {
+"market": "US",
+"name": "Pentair"
+},
+"PNW": {
+"market": "US",
+"name": "Pinnacle West Capital"
+},
+"PODD": {
+"market": "US",
+"name": "Insulet Corporation"
+},
+"POR": {
+"market": "US",
+"name": "Portland General Electric"
+},
+"POST": {
+"market": "US",
+"name": "Post Holdings"
+},
+"PPC": {
+"market": "US",
+"name": "Pilgrim's Pride"
+},
+"PPG": {
+"market": "US",
+"name": "PPG Industries"
+},
+"PPL": {
+"market": "US",
+"name": "PPL Corporation"
+},
+"PR": {
+"market": "US",
+"name": "Permian Resources"
+},
+"PRI": {
+"market": "US",
+"name": "Primerica"
+},
+"PRU": {
+"market": "US",
+"name": "Prudential Financial"
+},
+"PRU.L": {
+"market": "EU",
+"name": "Prudential plc"
+},
+"PRX.AS": {
+"market": "EU",
+"name": "Prosus"
+},
+"PSA": {
+"market": "US",
+"name": "Public Storage"
+},
+"PSH.L": {
+"market": "EU",
+"name": "Pershing Square Holdings"
+},
+"PSN": {
+"market": "US",
+"name": "Parsons Corporation"
+},
+"PSON.L": {
+"market": "EU",
+"name": "Pearson plc"
+},
+"PSX": {
+"market": "US",
+"name": "Phillips 66"
+},
+"PTC": {
+"market": "US",
+"name": "PTC Inc."
+},
+"PUB.PA": {
+"market": "EU",
+"name": "Publicis"
+},
+"PUIG.MC": {
+"market": "EU",
+"name": "Puig"
+},
+"PVH": {
+"market": "US",
+"name": "PVH Corp."
+},
+"PWR": {
+"market": "US",
+"name": "Quanta Services"
+},
+"PYPL": {
+"market": "US",
+"name": "PayPal"
+},
+"Q": {
+"market": "US",
+"name": "Qnity Electronics"
+},
+"QCOM": {
+"market": "US",
+"name": "Qualcomm"
+},
+"QIA.DE": {
+"market": "EU",
+"name": "Qiagen"
+},
+"QLYS": {
+"market": "US",
+"name": "Qualys"
+},
+"QQQ": {
+"market": "ETF",
+"name": "Nasdaq 100"
+},
+"R": {
+"market": "US",
+"name": "Ryder"
+},
+"RACE.MI": {
+"market": "EU",
+"name": "Ferrari"
+},
+"RBA": {
+"market": "US",
+"name": "RB Global"
+},
+"RBC": {
+"market": "US",
+"name": "RBC Bearings"
+},
+"RCL": {
+"market": "US",
+"name": "Royal Caribbean Group"
+},
+"RDDT": {
+"market": "US",
+"name": "Reddit"
+},
+"RED.MC": {
+"market": "EU",
+"name": "Redeia Corporación"
+},
+"REG": {
+"market": "US",
+"name": "Regency Centers"
+},
+"REGN": {
+"market": "US",
+"name": "Regeneron Pharmaceuticals"
+},
+"REL.L": {
+"market": "EU",
+"name": "RELX"
+},
+"REP.MC": {
+"market": "EU",
+"name": "Repsol"
+},
+"REXR": {
+"market": "US",
+"name": "Rexford Industrial Realty"
+},
+"RF": {
+"market": "US",
+"name": "Regions Financial Corporation"
+},
+"RGA": {
+"market": "US",
+"name": "Reinsurance Group of America"
+},
+"RGEN": {
+"market": "US",
+"name": "Repligen"
+},
+"RGLD": {
+"market": "US",
+"name": "Royal Gold"
+},
+"RH": {
+"market": "US",
+"name": "RH"
+},
+"RHM.DE": {
+"market": "EU",
+"name": "Rheinmetall"
+},
+"RI.PA": {
+"market": "EU",
+"name": "Pernod Ricard"
+},
+"RIG": {
+"market": "US",
+"name": "Transocean"
+},
+"RIO.L": {
+"market": "EU",
+"name": "Rio Tinto"
+},
+"RJF": {
+"market": "US",
+"name": "Raymond James Financial"
+},
+"RKT": {
+"market": "US",
+"name": "Rocket Companies"
+},
+"RKT.L": {
+"market": "EU",
+"name": "Reckitt"
+},
+"RL": {
+"market": "US",
+"name": "Ralph Lauren Corporation"
+},
+"RLI": {
+"market": "US",
+"name": "RLI Corp."
+},
+"RMBS": {
+"market": "US",
+"name": "Rambus"
+},
+"RMD": {
+"market": "US",
+"name": "ResMed"
+},
+"RMS.PA": {
+"market": "EU",
+"name": "Hermès"
+},
+"RNO.PA": {
+"market": "EU",
+"name": "Renault"
+},
+"RNR": {
+"market": "US",
+"name": "RenaissanceRe"
+},
+"ROIV": {
+"market": "US",
+"name": "Roivant Sciences"
+},
+"ROK": {
+"market": "US",
+"name": "Rockwell Automation"
+},
+"ROL": {
+"market": "US",
+"name": "Rollins, Inc."
+},
+"ROP": {
+"market": "US",
+"name": "Roper Technologies"
+},
+"ROST": {
+"market": "US",
+"name": "Ross Stores"
+},
+"ROVI.MC": {
+"market": "EU",
+"name": "Laboratorios Rovi [es]"
+},
+"RPM": {
+"market": "US",
+"name": "RPM International"
+},
+"RR.L": {
+"market": "EU",
+"name": "Rolls-Royce Holdings"
+},
+"RRC": {
+"market": "US",
+"name": "Range Resources"
+},
+"RRX": {
+"market": "US",
+"name": "Regal Rexnord"
+},
+"RS": {
+"market": "US",
+"name": "Reliance, Inc."
+},
+"RSG": {
+"market": "US",
+"name": "Republic Services"
+},
+"RTO.L": {
+"market": "EU",
+"name": "Rentokil Initial"
+},
+"RTX": {
+"market": "US",
+"name": "RTX Corporation"
+},
+"RVTY": {
+"market": "US",
+"name": "Revvity"
+},
+"RWE.DE": {
+"market": "EU",
+"name": "RWE"
+},
+"RYAN": {
+"market": "US",
+"name": "Ryan Specialty"
+},
+"RYN": {
+"market": "US",
+"name": "Rayonier"
+},
+"SAB.MC": {
+"market": "EU",
+"name": "Banco Sabadell"
+},
+"SAF.PA": {
+"market": "EU",
+"name": "Safran"
+},
+"SAIA": {
+"market": "US",
+"name": "Saia"
+},
+"SAIC": {
+"market": "US",
+"name": "Science Applications Intl Corp"
+},
+"SAN.MC": {
+"market": "EU",
+"name": "Banco Santander"
+},
+"SAN.PA": {
+"market": "EU",
+"name": "Sanofi"
+},
+"SANM": {
+"market": "US",
+"name": "Sanmina Corporation"
+},
+"SAP.DE": {
+"market": "EU",
+"name": "SAP"
+},
+"SARO": {
+"market": "US",
+"name": "StandardAero"
+},
+"SBAC": {
+"market": "US",
+"name": "SBA Communications"
+},
+"SBRA": {
+"market": "US",
+"name": "Sabra Health Care REIT"
+},
+"SBRY.L": {
+"market": "EU",
+"name": "Sainsbury's"
+},
+"SBUX": {
+"market": "US",
+"name": "Starbucks"
+},
+"SCHW": {
+"market": "US",
+"name": "Charles Schwab Corporation"
+},
+"SCI": {
+"market": "US",
+"name": "Service Corp Intl"
+},
+"SCYR.MC": {
+"market": "EU",
+"name": "Sacyr"
+},
+"SDLF.L": {
+"market": "EU",
+"name": "Standard Life"
+},
+"SEIC": {
+"market": "US",
+"name": "SEI Investments Company"
+},
+"SF": {
+"market": "US",
+"name": "Stifel"
+},
+"SFM": {
+"market": "US",
+"name": "Sprouts Farmers Market"
+},
+"SGE.L": {
+"market": "EU",
+"name": "Sage Group"
+},
+"SGI": {
+"market": "US",
+"name": "Somnigroup International"
+},
+"SGO.PA": {
+"market": "EU",
+"name": "Saint-Gobain"
+},
+"SGRO.L": {
+"market": "EU",
+"name": "Segro"
+},
+"SHC": {
+"market": "US",
+"name": "Sotera Health"
+},
+"SHEL.L": {
+"market": "EU",
+"name": "Shell plc"
+},
+"SHL.DE": {
+"market": "EU",
+"name": "Siemens Healthineers"
+},
+"SHW": {
+"market": "US",
+"name": "Sherwin-Williams"
+},
+"SHY": {
+"market": "ETF",
+"name": "Bonos EE. UU. 1-3 años"
+},
+"SIE.DE": {
+"market": "EU",
+"name": "Siemens"
+},
+"SIGI": {
+"market": "US",
+"name": "Selective Insurance Group"
+},
+"SIRI": {
+"market": "US",
+"name": "SiriusXM"
+},
+"SITM": {
+"market": "US",
+"name": "SiTime"
+},
+"SJM": {
+"market": "US",
+"name": "J.M. Smucker Company (The)"
+},
+"SKYD": {
+"market": "US",
+"name": "Skydance"
+},
+"SLAB": {
+"market": "US",
+"name": "Silicon Labs"
+},
+"SLB": {
+"market": "US",
+"name": "Schlumberger"
+},
+"SLGN": {
+"market": "US",
+"name": "Silgan Holdings"
+},
+"SLM": {
+"market": "US",
+"name": "SLM Corp"
+},
+"SLR.MC": {
+"market": "EU",
+"name": "Solaria"
+},
+"SMCI": {
+"market": "US",
+"name": "Supermicro"
+},
+"SMG": {
+"market": "US",
+"name": "Scotts Miracle-Gro Company"
+},
+"SMH": {
+"market": "ETF",
+"name": "Semiconductores"
+},
+"SMIN.L": {
+"market": "EU",
+"name": "Smiths Group"
+},
+"SMT.L": {
+"market": "EU",
+"name": "Scottish Mortgage Investment Trust"
+},
+"SMTC": {
+"market": "US",
+"name": "Semtech"
+},
+"SN": {
+"market": "US",
+"name": "SharkNinja"
+},
+"SN.L": {
+"market": "EU",
+"name": "Smith & Nephew"
+},
+"SNA": {
+"market": "US",
+"name": "Snap-on"
+},
+"SNDK": {
+"market": "US",
+"name": "Sandisk"
+},
+"SNPS": {
+"market": "US",
+"name": "Synopsys"
+},
+"SNX": {
+"market": "US",
+"name": "TD Synnex"
+},
+"SO": {
+"market": "US",
+"name": "Southern Company"
+},
+"SOFI": {
+"market": "US",
+"name": "SOFI"
+},
+"SOLS": {
+"market": "US",
+"name": "Solstice Advanced Materials"
+},
+"SOLV": {
+"market": "US",
+"name": "Solventum"
+},
+"SON": {
+"market": "US",
+"name": "Sonoco"
+},
+"SPG": {
+"market": "US",
+"name": "Simon Property Group"
+},
+"SPGI": {
+"market": "US",
+"name": "S&P Global"
+},
+"SPX.L": {
+"market": "EU",
+"name": "Spirax Group"
+},
+"SPXC": {
+"market": "US",
+"name": "SPX Technologies"
+},
+"SPY": {
+"market": "ETF",
+"name": "S&P 500"
+},
+"SR": {
+"market": "US",
+"name": "Spire"
+},
+"SRE": {
+"market": "US",
+"name": "Sempra"
+},
+"SSB": {
+"market": "US",
+"name": "South State Bank"
+},
+"SSD": {
+"market": "US",
+"name": "Simpson Manufacturing"
+},
+"SSE.L": {
+"market": "EU",
+"name": "SSE plc"
+},
+"ST": {
+"market": "US",
+"name": "Sensata Technologies"
+},
+"STAG": {
+"market": "US",
+"name": "STAG Industrial"
+},
+"STAN.L": {
+"market": "EU",
+"name": "Standard Chartered"
+},
+"STE": {
+"market": "US",
+"name": "Steris"
+},
+"STJ.L": {
+"market": "EU",
+"name": "St. James's Place"
+},
+"STLAP.PA": {
+"market": "EU",
+"name": "Stellantis"
+},
+"STLD": {
+"market": "US",
+"name": "Steel Dynamics"
+},
+"STMPA.PA": {
+"market": "EU",
+"name": "STMicroelectronics"
+},
+"STRL": {
+"market": "US",
+"name": "Sterling Infrastructure"
+},
+"STT": {
+"market": "US",
+"name": "State Street Corporation"
+},
+"STWD": {
+"market": "US",
+"name": "Starwood Property Trust"
+},
+"STX": {
+"market": "US",
+"name": "Seagate Technology"
+},
+"STZ": {
+"market": "US",
+"name": "Constellation Brands"
+},
+"SU.PA": {
+"market": "EU",
+"name": "Schneider Electric"
+},
+"SUI": {
+"market": "US",
+"name": "Sun Communities"
+},
+"SVT.L": {
+"market": "EU",
+"name": "Severn Trent"
+},
+"SW": {
+"market": "US",
+"name": "Smurfit Westrock"
+},
+"SWK": {
+"market": "US",
+"name": "Stanley Black & Decker"
+},
+"SWKS": {
+"market": "US",
+"name": "Skyworks Solutions"
+},
+"SWX": {
+"market": "US",
+"name": "Southwest Gas Corp"
+},
+"SY1.DE": {
+"market": "EU",
+"name": "Symrise"
+},
+"SYF": {
+"market": "US",
+"name": "Synchrony Financial"
+},
+"SYK": {
+"market": "US",
+"name": "Stryker Corporation"
+},
+"SYNA": {
+"market": "US",
+"name": "Synaptics"
+},
+"SYY": {
+"market": "US",
+"name": "Sysco"
+},
+"T": {
+"market": "US",
+"name": "AT&T"
+},
+"TDG": {
+"market": "US",
+"name": "TransDigm Group"
+},
+"TDY": {
+"market": "US",
+"name": "Teledyne Technologies"
+},
+"TEF.MC": {
+"market": "EU",
+"name": "Telefónica"
+},
+"TEL": {
+"market": "US",
+"name": "TE Connectivity"
+},
+"TER": {
+"market": "US",
+"name": "Teradyne"
+},
+"TEX": {
+"market": "US",
+"name": "Terex"
+},
+"TFC": {
+"market": "US",
+"name": "Truist Financial"
+},
+"TGT": {
+"market": "US",
+"name": "Target Corporation"
+},
+"THC": {
+"market": "US",
+"name": "Tenet Health"
+},
+"THG": {
+"market": "US",
+"name": "Hanover Insurance"
+},
+"THO": {
+"market": "US",
+"name": "Thor Industries"
+},
+"TJX": {
+"market": "US",
+"name": "TJX Companies"
+},
+"TKO": {
+"market": "US",
+"name": "TKO Group Holdings"
+},
+"TKR": {
+"market": "US",
+"name": "Timken"
+},
+"TLN": {
+"market": "US",
+"name": "Talen Energy"
+},
+"TLT": {
+"market": "ETF",
+"name": "Bonos EE. UU. 20+ años"
+},
+"TMO": {
+"market": "US",
+"name": "Thermo Fisher Scientific"
+},
+"TMUS": {
+"market": "US",
+"name": "T-Mobile US"
+},
+"TNL": {
+"market": "US",
+"name": "Travel + Leisure Co."
+},
+"TOL": {
+"market": "US",
+"name": "Toll Brothers"
+},
+"TOST": {
+"market": "US",
+"name": "Toast, Inc."
+},
+"TPL": {
+"market": "US",
+"name": "Texas Pacific Land Corporation"
+},
+"TPR": {
+"market": "US",
+"name": "Tapestry, Inc."
+},
+"TREX": {
+"market": "US",
+"name": "Trex"
+},
+"TRGP": {
+"market": "US",
+"name": "Targa Resources"
+},
+"TRMB": {
+"market": "US",
+"name": "Trimble Inc."
+},
+"TROW": {
+"market": "US",
+"name": "T. Rowe Price"
+},
+"TRU": {
+"market": "US",
+"name": "TransUnion"
+},
+"TRV": {
+"market": "US",
+"name": "Travelers Companies (The)"
+},
+"TSCO": {
+"market": "US",
+"name": "Tractor Supply"
+},
+"TSCO.L": {
+"market": "EU",
+"name": "Tesco"
+},
+"TSLA": {
+"market": "US",
+"name": "Tesla, Inc."
+},
+"TSN": {
+"market": "US",
+"name": "Tyson Foods"
+},
+"TT": {
+"market": "US",
+"name": "Trane Technologies"
+},
+"TTC": {
+"market": "US",
+"name": "Toro"
+},
+"TTE.PA": {
+"market": "EU",
+"name": "TotalEnergies"
+},
+"TTEK": {
+"market": "US",
+"name": "Tetra Tech"
+},
+"TTMI": {
+"market": "US",
+"name": "TTM Technologies"
+},
+"TTWO": {
+"market": "US",
+"name": "Take-Two Interactive"
+},
+"TWLO": {
+"market": "US",
+"name": "Twilio"
+},
+"TXCP": {
+"market": "US",
+"name": "Texas Capital Bancshares[35]"
+},
+"TXN": {
+"market": "US",
+"name": "Texas Instruments"
+},
+"TXNM": {
+"market": "US",
+"name": "TXNM Energy"
+},
+"TXRH": {
+"market": "US",
+"name": "Texas Roadhouse"
+},
+"TXT": {
+"market": "US",
+"name": "Textron"
+},
+"TYL": {
+"market": "US",
+"name": "Tyler Technologies"
+},
+"UAL": {
+"market": "US",
+"name": "United Airlines Holdings"
+},
+"UBER": {
+"market": "US",
+"name": "Uber"
+},
+"UBSI": {
+"market": "US",
+"name": "United Bankshares"
+},
+"UCG.MI": {
+"market": "EU",
+"name": "UniCredit"
+},
+"UDR": {
+"market": "US",
+"name": "UDR, Inc."
+},
+"UFPI": {
+"market": "US",
+"name": "UFP Industries"
+},
+"UGI": {
+"market": "US",
+"name": "UGI Corp"
+},
+"UHS": {
+"market": "US",
+"name": "Universal Health Services"
+},
+"ULS": {
+"market": "US",
+"name": "UL Solutions"
+},
+"ULTA": {
+"market": "US",
+"name": "Ulta Beauty"
+},
+"ULVR.L": {
+"market": "EU",
+"name": "Unilever"
+},
+"UMBF": {
+"market": "US",
+"name": "UMB Financial Corp."
+},
+"UNH": {
+"market": "US",
+"name": "UnitedHealth Group"
+},
+"UNI.MC": {
+"market": "EU",
+"name": "Unicaja"
+},
+"UNM": {
+"market": "US",
+"name": "Unum"
+},
+"UNP": {
+"market": "US",
+"name": "Union Pacific Corporation"
+},
+"UPS": {
+"market": "US",
+"name": "United Parcel Service"
+},
+"URI": {
+"market": "US",
+"name": "United Rentals"
+},
+"URTH": {
+"market": "ETF",
+"name": "iShares MSCI World (benchmark)"
+},
+"URW.PA": {
+"market": "EU",
+"name": "Unibail-Rodamco-Westfield"
+},
+"USB": {
+"market": "US",
+"name": "U.S. Bancorp"
+},
+"USFD": {
+"market": "US",
+"name": "US Foods"
+},
+"UTHR": {
+"market": "US",
+"name": "United Therapeutics"
+},
+"UU.L": {
+"market": "EU",
+"name": "United Utilities"
+},
+"V": {
+"market": "US",
+"name": "Visa Inc."
+},
+"VC": {
+"market": "US",
+"name": "Visteon"
+},
+"VEEV": {
+"market": "US",
+"name": "Veeva Systems"
+},
+"VFC": {
+"market": "US",
+"name": "VF Corporation"
+},
+"VIAV": {
+"market": "US",
+"name": "Viavi Solutions"
+},
+"VICI": {
+"market": "US",
+"name": "Vici Properties"
+},
+"VICR": {
+"market": "US",
+"name": "Vicor Corporation"
+},
+"VIE.PA": {
+"market": "EU",
+"name": "Veolia"
+},
+"VLO": {
+"market": "US",
+"name": "Valero Energy"
+},
+"VLTO": {
+"market": "US",
+"name": "Veralto"
+},
+"VLY": {
+"market": "US",
+"name": "Valley Bank"
+},
+"VMC": {
+"market": "US",
+"name": "Vulcan Materials Company"
+},
+"VMI": {
+"market": "US",
+"name": "Valmont Industries"
+},
+"VMRK": {
+"market": "US",
+"name": "Vivmark Residential"
+},
+"VNA.DE": {
+"market": "EU",
+"name": "Vonovia"
+},
+"VNO": {
+"market": "US",
+"name": "Vornado Realty Trust"
+},
+"VNOM": {
+"market": "US",
+"name": "Viper Energy"
+},
+"VNT": {
+"market": "US",
+"name": "Vontier"
+},
+"VOD.L": {
+"market": "EU",
+"name": "Vodafone Group"
+},
+"VOW3.DE": {
+"market": "EU",
+"name": "Volkswagen Group"
+},
+"VOYA": {
+"market": "US",
+"name": "Voya Financial"
+},
+"VRSK": {
+"market": "US",
+"name": "Verisk Analytics"
+},
+"VRSN": {
+"market": "US",
+"name": "Verisign"
+},
+"VRT": {
+"market": "US",
+"name": "Vertiv"
+},
+"VRTX": {
+"market": "US",
+"name": "Vertex Pharmaceuticals"
+},
+"VST": {
+"market": "US",
+"name": "Vistra Corp."
+},
+"VTR": {
+"market": "US",
+"name": "Ventas"
+},
+"VTRS": {
+"market": "US",
+"name": "Viatris"
+},
+"VVV": {
+"market": "US",
+"name": "Valvoline"
+},
+"VYLR": {
+"market": "US",
+"name": "Vylor"
+},
+"VZ": {
+"market": "US",
+"name": "Verizon"
+},
+"WAB": {
+"market": "US",
+"name": "Wabtec"
+},
+"WAL": {
+"market": "US",
+"name": "Western Alliance Bancorporation"
+},
+"WAT": {
+"market": "US",
+"name": "Waters Corporation"
+},
+"WCC": {
+"market": "US",
+"name": "WESCO International"
+},
+"WDAY": {
+"market": "US",
+"name": "Workday, Inc."
+},
+"WDC": {
+"market": "US",
+"name": "Western Digital"
+},
+"WEC": {
+"market": "US",
+"name": "WEC Energy Group"
+},
+"WEIR.L": {
+"market": "EU",
+"name": "Weir"
+},
+"WELL": {
+"market": "US",
+"name": "Welltower"
+},
+"WEX": {
+"market": "US",
+"name": "WEX Inc."
+},
+"WFC": {
+"market": "US",
+"name": "Wells Fargo"
+},
+"WFRD": {
+"market": "US",
+"name": "Weatherford International"
+},
+"WH": {
+"market": "US",
+"name": "Wyndham Hotels & Resorts"
+},
+"WHR": {
+"market": "US",
+"name": "Whirlpool Corporation"
+},
+"WING": {
+"market": "US",
+"name": "Wingstop"
+},
+"WLK": {
+"market": "US",
+"name": "Westlake Corporation"
+},
+"WM": {
+"market": "US",
+"name": "Waste Management"
+},
+"WMB": {
+"market": "US",
+"name": "Williams Companies"
+},
+"WMG": {
+"market": "US",
+"name": "Warner Music Group"
+},
+"WMS": {
+"market": "US",
+"name": "Advanced Drainage Systems"
+},
+"WMT": {
+"market": "US",
+"name": "Walmart"
+},
+"WPC": {
+"market": "US",
+"name": "W. P. Carey"
+},
+"WPP.L": {
+"market": "EU",
+"name": "WPP"
+},
+"WRB": {
+"market": "US",
+"name": "W. R. Berkley Corporation"
+},
+"WSM": {
+"market": "US",
+"name": "Williams-Sonoma, Inc."
+},
+"WSO": {
+"market": "US",
+"name": "Watsco"
+},
+"WST": {
+"market": "US",
+"name": "West Pharmaceutical Services"
+},
+"WTB.L": {
+"market": "EU",
+"name": "Whitbread"
+},
+"WTFC": {
+"market": "US",
+"name": "Wintrust Financial"
+},
+"WTRG": {
+"market": "US",
+"name": "Essential Utilities"
+},
+"WTS": {
+"market": "US",
+"name": "Watts Water Technologies"
+},
+"WTW": {
+"market": "US",
+"name": "Willis Towers Watson"
+},
+"WWD": {
+"market": "US",
+"name": "Woodward, Inc."
+},
+"WY": {
+"market": "US",
+"name": "Weyerhaeuser"
+},
+"WYNN": {
+"market": "US",
+"name": "Wynn Resorts"
+},
+"XEL": {
+"market": "US",
+"name": "Xcel Energy"
+},
+"XLB": {
+"market": "ETF",
+"name": "Materiales"
+},
+"XLC": {
+"market": "ETF",
+"name": "Comunicaciones"
+},
+"XLE": {
+"market": "ETF",
+"name": "Energía"
+},
+"XLF": {
+"market": "ETF",
+"name": "Financieras"
+},
+"XLI": {
+"market": "ETF",
+"name": "Industriales"
+},
+"XLK": {
+"market": "ETF",
+"name": "Tecnología"
+},
+"XLP": {
+"market": "ETF",
+"name": "Consumo básico"
+},
+"XLRE": {
+"market": "ETF",
+"name": "Inmobiliario"
+},
+"XLU": {
+"market": "ETF",
+"name": "Utilities"
+},
+"XLV": {
+"market": "ETF",
+"name": "Salud"
+},
+"XLY": {
+"market": "ETF",
+"name": "Consumo discrecional"
+},
+"XOM": {
+"market": "US",
+"name": "ExxonMobil"
+},
+"XPO": {
+"market": "US",
+"name": "XPO, Inc."
+},
+"XRAY": {
+"market": "US",
+"name": "Dentsply Sirona"
+},
+"XYL": {
+"market": "US",
+"name": "Xylem Inc."
+},
+"XYZ": {
+"market": "US",
+"name": "Block, Inc."
+},
+"YETI": {
+"market": "US",
+"name": "Yeti Holdings"
+},
+"YUM": {
+"market": "US",
+"name": "Yum! Brands"
+},
+"ZAL.DE": {
+"market": "EU",
+"name": "Zalando"
+},
+"ZBH": {
+"market": "US",
+"name": "Zimmer Biomet"
+},
+"ZBRA": {
+"market": "US",
+"name": "Zebra Technologies"
+},
+"ZION": {
+"market": "US",
+"name": "Zions Bancorporation"
+},
+"ZTS": {
+"market": "US",
+"name": "Zoetis"
+}
+}
