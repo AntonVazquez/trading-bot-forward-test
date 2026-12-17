@@ -5,6 +5,9 @@ recalcula la liquidez y cada posición y las compara con lo guardado en la
 base de datos. Revisa además que órdenes y operaciones casen entre sí, que
 las cuentas de cada operación sean correctas y que se respeten las normas.
 
+Los splits (side "split", ratio) multiplican los títulos sin cambiar el coste y los
+dividendos (side "dividend", totalEur) suman a la caja.
+
 Entrada: los ficheros que exporta db_list con as_file=true (un objeto JSON
 por línea con id, data, version y updatedAt), uno por colección.
 
@@ -83,6 +86,25 @@ def main() -> int:
         side, tk = t.get("side"), str(t.get("ticker", "")).upper()
         qty, price, fee = num(t.get("qty")), num(t.get("priceEur")), num(t.get("feeEur"), FEE)
         total = num(t.get("totalEur"))
+        if side == "split":
+            ratio = num(t.get("ratio"))
+            if ratio <= 0:
+                add("error", "split_invalido", f"{tid}: split sin ratio válido")
+            elif book[tk]["qty"] <= TOL_QTY:
+                add("aviso", "split_sin_titulos", f"{tid}: split de {tk} sin títulos en cartera")
+            else:
+                book[tk]["qty"] *= ratio  # el coste total no cambia
+            continue
+        if side == "dividend":
+            held = book[tk]["qty"]
+            if held <= TOL_QTY:
+                add("error", "dividendo_sin_titulos", f"{tid}: dividendo de {tk} sin títulos en cartera")
+            if qty and abs(qty - held) > TOL_QTY:
+                add("error", "dividendo_qty", f"{tid}: dividendo calculado sobre {qty} títulos y había {held:.4f}")
+            if qty and price and abs(total - qty * price) > TOL_EUR:
+                add("error", "importe_dividendo", f"{tid}: totalEur {total:.2f} € y debería ser {qty * price:.2f} € (títulos × dividendo)")
+            cash += total
+            continue
         if qty <= 0 or price <= 0:
             add("error", "trade_invalido", f"{tid}: cantidad o precio no válidos (qty {qty}, precio {price})")
             continue
@@ -160,7 +182,9 @@ def main() -> int:
                 add("aviso", "orden_fecha", f"la orden {oid} no tiene una fecha created válida")
         elif st not in ("cancelled",):
             add("aviso", "orden_estado", f"la orden {oid} tiene un estado desconocido: {st}")
-    for tid in trades:
+    for tid, t in trades.items():
+        if t.get("side") in ("split", "dividend"):
+            continue
         if tid not in orders:
             add("aviso", "trade_sin_orden", f"trades/{tid} no tiene una orden con el mismo id")
 

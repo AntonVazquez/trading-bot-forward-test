@@ -6,6 +6,7 @@ Uso:
   python3 cotiza.py /tmp/fp.json --buscar novo              # busca por nombre o ticker
   python3 cotiza.py /tmp/fp.json --criba momentum 20        # los 20 con mejor 3 y 6 meses sobre la media de 200
   python3 cotiza.py /tmp/fp.json --criba caidas 20          # los 20 más alejados de su máximo de 52 semanas
+  python3 cotiza.py /tmp/fp.json --eventos AAPL SAP.DE URTH # splits y dividendos recientes de esos valores
 """
 import json
 import sys
@@ -25,6 +26,11 @@ def show(data, t):
     print("  fecha        apertura     cierre   apert.€   cierre€")
     for d, o, h, lo, c, vol, oe, ce in v["rows"][-5:]:
         print(f"  {d}  {o:>9}  {c:>9}  {oe if oe is not None else '—':>8}  {ce if ce is not None else '—':>8}")
+    for e in v.get("events", []):
+        if e["type"] == "split":
+            print(f"  ** SPLIT el {e['date']}: {e['ratio']} títulos nuevos por cada antiguo")
+        else:
+            print(f"  ** DIVIDENDO con fecha ex {e['date']}: {e['amount_local']} {v['currency']} por acción ({e['amount_eur']} €)")
     print(f"  1m {pct(m['ret_1m'])}  3m {pct(m['ret_3m'])}  6m {pct(m['ret_6m'])}  12m {pct(m['ret_12m'])}  "
           f"vs máx52s {pct(m['dist_52w_high'])}  >SMA50 {m['above_sma50']}  >SMA200 {m['above_sma200']}")
 
@@ -36,6 +42,13 @@ def main():
     data = json.load(open(sys.argv[1]))
     print(f"Generado {data['generated_utc']} · última sesión {data['last_session']} · {len(data['tickers'])} valores")
     args = sys.argv[2:]
+    if args[0] == "--eventos":
+        wanted = {a.upper() for a in args[1:]}
+        for t, v in data["tickers"].items():
+            if (not wanted or t in wanted) and v.get("events"):
+                for e in v["events"]:
+                    print(f"  {t:<10} {e['date']} {e['type']}", e.get("ratio") or f"{e.get('amount_eur')} €/acción")
+        return
     if args[0] == "--buscar":
         q = " ".join(args[1:]).lower()
         for t, v in data["tickers"].items():

@@ -134,7 +134,7 @@ def download(tickers: list[str]) -> dict[str, pd.DataFrame]:
     out = {}
     for i in range(0, len(tickers), 200):
         chunk = tickers[i:i + 200]
-        df = yf.download(chunk, period="1y", interval="1d", group_by="ticker", auto_adjust=False,
+        df = yf.download(chunk, period="1y", interval="1d", group_by="ticker", auto_adjust=False, actions=True,
                          threads=True, progress=False)
         for t in chunk:
             try:
@@ -148,7 +148,7 @@ def download(tickers: list[str]) -> dict[str, pd.DataFrame]:
     retry = [t for t in tickers if t not in out]
     if retry and len(retry) < len(tickers):
         time.sleep(10)
-        df = yf.download(retry, period="1y", interval="1d", group_by="ticker", auto_adjust=False,
+        df = yf.download(retry, period="1y", interval="1d", group_by="ticker", auto_adjust=False, actions=True,
                          threads=False, progress=False)
         for t in retry:
             try:
@@ -207,9 +207,23 @@ def main() -> int:
         tail = df.tail(10)
         rows = [[d.strftime("%Y-%m-%d"), r(row.Open), r(row.High), r(row.Low), r(row.Close), int(row.Volume or 0),
                  r(open_eur.loc[d]), r(close_eur.loc[d])] for d, row in tail.iterrows()]
+        # eventos corporativos de los últimos ~30 días (splits y dividendos)
+        events = []
+        recent = df.tail(22)
+        if "Stock Splits" in recent.columns:
+            for d, v in recent["Stock Splits"].items():
+                if v and not (isinstance(v, float) and math.isnan(v)) and float(v) not in (0.0, 1.0):
+                    events.append({"date": d.strftime("%Y-%m-%d"), "type": "split", "ratio": r(v, 6)})
+        if "Dividends" in recent.columns:
+            div_eur = to_eur(recent["Dividends"].fillna(0.0), ccy)
+            for d, v in recent["Dividends"].items():
+                if v and not (isinstance(v, float) and math.isnan(v)) and float(v) > 0:
+                    events.append({"date": d.strftime("%Y-%m-%d"), "type": "dividend", "amount_local": r(v, 6),
+                                   "amount_eur": r(div_eur.loc[d], 6)})
         result[t] = {
             "name": universe[t]["name"], "market": universe[t]["market"], "currency": ccy,
             "rows": rows,
+            "events": events,
             "metrics": {
                 "ret_1m": ret(21), "ret_3m": ret(63), "ret_6m": ret(126), "ret_12m": ret(len(close) - 1),
                 "dist_52w_high": r(last / close.max() - 1),
@@ -226,7 +240,7 @@ def main() -> int:
         "last_session": last_session,
         "source": "Yahoo Finance via yfinance",
         "columns": ["date", "open", "high", "low", "close", "volume", "open_eur", "close_eur"],
-        "note": "Precios en moneda local (GBp = peniques) y en EUR. fx = unidades de divisa por 1 EUR.",
+        "note": "Precios en moneda local (GBp = peniques) y en EUR. fx = unidades de divisa por 1 EUR. Los precios históricos vienen ajustados por splits; events lista splits (ratio: títulos nuevos por cada antiguo) y dividendos (por acción) de las últimas ~22 sesiones.",
         "fx": fx_out,
         "missing": missing,
         "tickers": result,
