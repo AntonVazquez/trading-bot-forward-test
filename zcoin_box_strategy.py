@@ -5,12 +5,12 @@ Backtest de la "estrategia de la caja / apertura" (ZCoin) — fuente de datos: Y
 Qué hace:
   1. Descarga velas de 5 minutos del último mes vía yfinance (gratis, sin API
      key), incluyendo pre-market/post-market (prepost=True).
-  2. Para cada día construye la "caja": rango (high/low) entre 14:30 y 16:00
-     hora de Madrid (Europe/Madrid) = 1h antes y 30min después de la apertura
-     de Wall Street.
+  2. Para cada día construye la "caja": rango (high/low) entre 8:30 y 10:00
+     hora de Nueva York (America/New_York) = 1h antes y 30min después de la
+     apertura de Wall Street (14:30-16:00 Madrid casi todo el año).
   3. Busca la primera vela de 5 min que CIERRA por fuera de la caja (arriba o
      abajo) dentro de la ventana válida (hasta 2h después del cierre de la
-     caja, es decir hasta las 18:00 Madrid).
+     caja, es decir hasta las 12:00 NY / 18:00 Madrid).
   4. Simula una orden límite en el borde roto (reentrada/retest) con stop en
      el extremo contrario.
   5. Gestiona salidas escalonadas: 50% en ratio 1:1 (mueve el stop a
@@ -78,15 +78,20 @@ SYMBOL = "ES=F"                     # futuro E-mini S&P 500 (yfinance, gratis, ~
 LOOKBACK_DAYS = 58                   # casi el máximo que permite yfinance en 5min (~60 días)
 RISK_PER_TRADE_PCT = 2.0             # % de cuenta arriesgado por trade
 
-BOX_START = dtime(14, 30)           # hora Madrid
-BOX_END = dtime(16, 0)              # hora Madrid
-VALID_UNTIL = dtime(18, 0)          # límite temporal para ruptura + retest
+# Todas las horas de la estrategia están en hora de Nueva York: las velas se
+# convierten a America/New_York al cargarlas. Así la caja queda siempre
+# anclada a la apertura real de NYSE, también en las semanas de marzo y
+# octubre/noviembre en que EE.UU. y España cambian de hora en fechas
+# distintas (ahí la apertura cae a las 14:30 Madrid, no a las 15:30).
+STRATEGY_TZ = NEWYORK
 
-# Apertura de NYSE en hora Madrid: normalmente 15:30, salvo ~1-2 semanas al
-# año en que EE.UU. y España cambian de horario de verano en fechas distintas
-# (ahí puede ser 16:30). Se usa solo como referencia para el chequeo de
-# calidad de datos de pre-market, no afecta el cálculo de la caja.
-NYSE_OPEN_MADRID_APPROX = dtime(15, 30)
+BOX_START = dtime(8, 30)            # hora NY (14:30 Madrid casi todo el año)
+BOX_END = dtime(10, 0)              # hora NY (16:00 Madrid)
+VALID_UNTIL = dtime(12, 0)          # hora NY (18:00 Madrid): límite para ruptura + retest
+
+# Apertura de NYSE (hora NY). Se usa como referencia para el chequeo de
+# calidad de datos de pre-market.
+NYSE_OPEN = dtime(9, 30)
 
 RSI_PERIOD = 14
 
@@ -118,11 +123,11 @@ VOLUME_FILTER_MULT = 1.2              # la vela de ruptura debe traer >= 1.2x el
 # backtest sobreestima la rentabilidad real.
 TRANSACTION_COST_R = 0.05
 
-# Cierre de la sesión de Nueva York en hora Madrid (16:00 NY + 6h en verano).
+# Cierre de la sesión de Nueva York (hora NY; 22:00 Madrid casi todo el año).
 # Si para esta hora ningún TP/stop/divergencia se activó, se fuerza el cierre
 # de lo que quede de la posición — es una estrategia intradía, no tiene
 # sentido dejarla "abierta" buscando una señal días después.
-NYSE_CLOSE_MADRID_APPROX = dtime(22, 0)
+NYSE_CLOSE = dtime(16, 0)
 
 
 # ------------------------------- Data classes --------------------------------
@@ -181,10 +186,10 @@ def fetch_bars_yfinance(symbol: str, days: int) -> pd.DataFrame:
     df.index.name = "timestamp"
 
     # yfinance entrega el índice en la zona horaria del exchange (NY) o en UTC
-    # según la versión; normalizamos a Madrid de forma robusta.
+    # según la versión; normalizamos a hora de NY de forma robusta.
     if df.index.tz is None:
         df.index = df.index.tz_localize(NEWYORK)
-    df.index = df.index.tz_convert(MADRID)
+    df.index = df.index.tz_convert(STRATEGY_TZ)
 
     return df[["open", "high", "low", "close", "volume"]]
 
@@ -198,8 +203,7 @@ def load_bars_from_csv(path: str) -> pd.DataFrame:
     df = df.set_index("timestamp").sort_index()
     if df.index.tz is None:
         df.index = df.index.tz_localize(MADRID)
-    else:
-        df.index = df.index.tz_convert(MADRID)
+    df.index = df.index.tz_convert(STRATEGY_TZ)
     df.columns = [c.lower() for c in df.columns]
     return df
 
@@ -258,7 +262,7 @@ def build_daily_boxes(bars: pd.DataFrame) -> dict:
         box_bars = day_bars.between_time(BOX_START, BOX_END)
         if box_bars.empty:
             continue
-        premarket_bars = box_bars.between_time(BOX_START, NYSE_OPEN_MADRID_APPROX)
+        premarket_bars = box_bars.between_time(BOX_START, NYSE_OPEN)
         boxes[day] = {
             "box_high": box_bars["high"].max(),
             "box_low": box_bars["low"].min(),
@@ -294,8 +298,8 @@ def inspect_premarket(bars: pd.DataFrame, date_str: str):
         print(f"No hay datos para {date_str}.")
         return
     box_bars = day_bars.between_time(BOX_START, BOX_END)
-    premarket_bars = box_bars.between_time(BOX_START, NYSE_OPEN_MADRID_APPROX)
-    print(f"--- Pre-market ({BOX_START}–{NYSE_OPEN_MADRID_APPROX} Madrid) del {date_str} ---")
+    premarket_bars = box_bars.between_time(BOX_START, NYSE_OPEN)
+    print(f"--- Pre-market ({BOX_START}–{NYSE_OPEN} NY) del {date_str} ---")
     if premarket_bars.empty:
         print("(sin velas en esa franja — el proveedor no está devolviendo pre-market)")
     else:
@@ -317,7 +321,7 @@ def simulate(bars: pd.DataFrame) -> list[Trade]:
         box_high, box_low = box["box_high"], box["box_low"]
         box_range = box_high - box_low
         box_close = box["box_close_time"]
-        deadline = pd.Timestamp.combine(pd.Timestamp(day), VALID_UNTIL).tz_localize(MADRID)
+        deadline = pd.Timestamp.combine(pd.Timestamp(day), VALID_UNTIL).tz_localize(STRATEGY_TZ)
 
         # filtro de amplitud: % del rango de la caja respecto al precio medio
         # de esa caja (ver comentario en BOX_AMPLITUDE_FILTER_PCT)
@@ -390,7 +394,7 @@ def simulate(bars: pd.DataFrame) -> list[Trade]:
 
         trade.entry_time = retest.index[0]
         trades.append(trade)
-        day_close = pd.Timestamp.combine(pd.Timestamp(day), NYSE_CLOSE_MADRID_APPROX).tz_localize(MADRID)
+        day_close = pd.Timestamp.combine(pd.Timestamp(day), NYSE_CLOSE).tz_localize(STRATEGY_TZ)
         run_trade(trade, bars, hourly, hourly_rsi, day_close)
 
     return trades

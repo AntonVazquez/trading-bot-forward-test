@@ -14,7 +14,7 @@ Corre esto UNA VEZ AL DÍA, después del cierre de la sesión de Nueva York
   4. Imprime un resumen de cómo va cada combinación hasta el momento.
 
 Un día solo se registra cuando sus datos ya cubren hasta el cierre de
-sesión (22:00 Madrid aprox.) — así nunca se guarda un resultado a medias
+sesión (16:00 NY, 22:00 Madrid casi todo el año) — así nunca se guarda un resultado a medias
 del día en curso; si corrés esto de mañana o a mitad de sesión, simplemente
 no habrá nada nuevo que registrar todavía para hoy.
 
@@ -49,7 +49,7 @@ LOG_COLUMNS = ["logged_at", "date", "symbol", "strategy", "direction",
 
 def day_is_complete(bars: pd.DataFrame, day) -> bool:
     """Un día se considera 'cerrado' si tenemos velas hasta cerca del
-    cierre de sesión (22:00 Madrid, con 10 min de margen). Evita registrar
+    cierre de sesión (16:00 NY, con 10 min de margen). Evita registrar
     el día en curso a mitad de sesión."""
     day_bars = bars.loc[bars.index.date == day]
     if day_bars.empty:
