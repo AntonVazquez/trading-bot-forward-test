@@ -14,7 +14,7 @@ Corre esto UNA VEZ AL DÍA, después del cierre de la sesión de Nueva York
   4. Imprime un resumen de cómo va cada combinación hasta el momento.
 
 Un día solo se registra cuando sus datos ya cubren hasta el cierre de
-sesión (22:00 Madrid aprox.) — así nunca se guarda un resultado a medias
+sesión (16:00 NY, 22:00 Madrid casi todo el año) — así nunca se guarda un resultado a medias
 del día en curso; si corrés esto de mañana o a mitad de sesión, simplemente
 no habrá nada nuevo que registrar todavía para hoy.
 
@@ -49,7 +49,7 @@ LOG_COLUMNS = ["logged_at", "date", "symbol", "strategy", "direction",
 
 def day_is_complete(bars: pd.DataFrame, day) -> bool:
     """Un día se considera 'cerrado' si tenemos velas hasta cerca del
-    cierre de sesión (22:00 Madrid, con 10 min de margen). Evita registrar
+    cierre de sesión (16:00 NY, con 10 min de margen). Evita registrar
     el día en curso a mitad de sesión."""
     day_bars = bars.loc[bars.index.date == day]
     if day_bars.empty:
@@ -131,30 +131,69 @@ def print_summary(log_df: pd.DataFrame):
               f"win_rate={win_rate:5.1f}%  R_total={total_r:6.2f}  retorno={retorno:6.2f}%")
 
 
+def parse_redo_range(text: str | None) -> tuple | None:
+    """'2026-10-26:2026-10-30' -> (date(2026,10,26), date(2026,10,30))."""
+    if not text:
+        return None
+    start, _, end = text.partition(":")
+    start_d = pd.Timestamp(start).date()
+    end_d = pd.Timestamp(end or start).date()
+    return start_d, end_d
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--symbols", default="ES=F,NQ=F")
     parser.add_argument("--log", default="forward_test_log.csv")
     parser.add_argument("--lookback-days", type=int, default=10,
                          help="Días hacia atrás a descargar cada vez (default 10, de sobra para no perderse ningún día nuevo)")
+    parser.add_argument("--redo", default=None,
+                         help="Rango INICIO:FIN (p.ej. 2026-10-26:2026-10-30) de días ya registrados que hay "
+                              "que recalcular. Solo se reemplazan los días/símbolos para los que hay datos "
+                              "completos; si Yahoo ya no los tiene, los renglones viejos se quedan. Ojo: "
+                              "Yahoo solo guarda ~60 días de velas de 5 min, subí --lookback-days para alcanzarlos.")
     args = parser.parse_args()
 
     log_df = load_log(args.log)
-    already_logged = set(zip(log_df["date"], log_df["symbol"], log_df["strategy"])) if not log_df.empty else set()
+    redo = parse_redo_range(args.redo)
 
     new_rows = []
     for symbol in args.symbols.split(","):
         symbol = symbol.strip()
         print(f"Descargando {symbol} (últimos {args.lookback_days} días)...")
         bars = z.fetch_bars_yfinance(symbol, args.lookback_days)
-        new_rows.extend(box_rows_for_symbol(bars, symbol, already_logged))
-        new_rows.extend(orb_rows_for_symbol(bars, symbol, already_logged))
+
+        if redo is not None and not log_df.empty:
+            in_range = ((log_df["symbol"] == symbol)
+                        & (log_df["date"] >= redo[0]) & (log_df["date"] <= redo[1]))
+            redo_days = {d for d in log_df.loc[in_range, "date"] if day_is_complete(bars, d)}
+            missing = sorted(set(log_df.loc[in_range, "date"]) - redo_days)
+            if missing:
+                print(f"  Sin datos completos para recalcular {symbol} en: {missing} (se dejan como estaban)")
+            if redo_days:
+                drop = in_range & log_df["date"].isin(redo_days)
+                print(f"  Recalculando {symbol}: {int(drop.sum())} renglón(es) de {sorted(redo_days)}")
+                log_df = log_df.loc[~drop].reset_index(drop=True)
+
+        already_logged = set(zip(log_df["date"], log_df["symbol"], log_df["strategy"])) if not log_df.empty else set()
+        rows = (box_rows_for_symbol(bars, symbol, already_logged)
+                + orb_rows_for_symbol(bars, symbol, already_logged))
+        if redo is not None:
+            # en modo recálculo solo se tocan los días pedidos: no se rellenan
+            # otros días viejos que caigan dentro del lookback ampliado
+            rows = [r for r in rows if redo[0] <= r["date"] <= redo[1]]
+        new_rows.extend(rows)
 
     if new_rows:
         new_df = pd.DataFrame(new_rows)
         log_df = pd.concat([log_df, new_df], ignore_index=True)
+        if redo is not None:
+            log_df = log_df.sort_values(["date", "symbol", "strategy"], kind="stable").reset_index(drop=True)
         log_df.to_csv(args.log, index=False)
         print(f"\n{len(new_rows)} renglón(es) nuevo(s) agregado(s) a {args.log}")
+    elif redo is not None:
+        log_df.to_csv(args.log, index=False)
+        print("\nRecalculado: ningún renglón nuevo para los días pedidos.")
     else:
         print("\nNo hay días nuevos completos para registrar todavía.")
 
