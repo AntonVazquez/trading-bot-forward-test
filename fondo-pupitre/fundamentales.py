@@ -80,21 +80,27 @@ def one(t: str, fx: dict, quote_ccy: str) -> dict | None:
         rate = fx.get(ccy)
         return v / rate if rate else None
 
-    nxt = None
-    ts = info.get("earningsTimestamp") or info.get("earningsTimestampStart")
-    if ts:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    dates = []
+    for k in ("earningsTimestamp", "earningsTimestampStart", "earningsTimestampEnd", "earningsCallTimestampStart"):
         try:
-            nxt = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
+            if info.get(k):
+                dates.append(datetime.fromtimestamp(int(info[k]), tz=timezone.utc).strftime("%Y-%m-%d"))
         except (TypeError, ValueError, OSError):
-            nxt = None
+            pass
+    future = sorted(d for d in dates if d >= today)
+    past = sorted(d for d in dates if d < today)
+    nxt = future[0] if future else None
+    last = past[-1] if past else None
+    financial = (info.get("sector") or "") == "Financial Services"
     out = {
         "sector": info.get("sector"), "industry": info.get("industry"),
         "market_cap_eur": f(to_eur(mcap, px_ccy), 0) if mcap else None,
         "pe": f(info.get("trailingPE"), 2), "pe_fwd": f(info.get("forwardPE"), 2),
         "peg": f(info.get("trailingPegRatio") or info.get("pegRatio"), 2),
         "pb": f(info.get("priceToBook"), 2), "ev_ebitda": f(info.get("enterpriseToEbitda"), 2),
-        "fcf_yield": f(fcf / mcap, 4) if (fcf is not None and mcap and same) else None,
-        "net_debt_ebitda": f((debt - cash) / ebitda, 2) if (debt is not None and cash is not None and ebitda and ebitda > 0) else None,
+        "fcf_yield": f(fcf / mcap, 4) if (fcf is not None and mcap and same and not financial) else None,
+        "net_debt_ebitda": f((debt - cash) / ebitda, 2) if (debt is not None and cash is not None and ebitda and ebitda > 0 and not financial) else None,
         "debt_equity": f(info.get("debtToEquity"), 1),
         "op_margin": f(info.get("operatingMargins")), "net_margin": f(info.get("profitMargins")),
         "roe": f(info.get("returnOnEquity")),
@@ -102,7 +108,7 @@ def one(t: str, fx: dict, quote_ccy: str) -> dict | None:
         "div_yield": f(info.get("dividendYield"), 4), "beta": f(info.get("beta"), 2),
         "analyst_rating": f(info.get("recommendationMean"), 2), "analysts": info.get("numberOfAnalystOpinions"),
         "target_mean": target, "upside": f(target / price - 1, 4) if (target and price) else None,
-        "next_earnings": nxt,
+        "next_earnings": nxt, "last_earnings": last,
     }
     # Yahoo da dividendYield a veces en % (2.5) y a veces en tanto por uno (0.025)
     if out["div_yield"] is not None and out["div_yield"] > 0.3:
@@ -143,7 +149,7 @@ def main() -> int:
         "source": "Yahoo Finance via yfinance (ficha .info)",
         "note": ("Ratios en tanto por uno (0.05 = 5 %). fcf_yield = flujo de caja libre / capitalización; "
                  "net_debt_ebitda negativo = caja neta. analyst_rating: 1 compra fuerte … 5 venta. "
-                 "upside = precio objetivo medio / último precio − 1. as_of = fecha del dato (si es antigua, Yahoo no respondió esta semana)."),
+                 "upside = precio objetivo medio / último precio − 1. En bancos y aseguradoras (sector Financial Services) no se calculan fcf_yield ni net_debt_ebitda porque no tienen sentido; usa PER, P/VC y ROE. next_earnings vacío = Yahoo aún no ha publicado la fecha. as_of = fecha del dato (si es antigua, Yahoo no respondió esta semana)."),
         "updated": ok, "kept_from_previous": len([t for t in fail if t in result]), "missing": [t for t in fail if t not in result],
         "tickers": result,
     }

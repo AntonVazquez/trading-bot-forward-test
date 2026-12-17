@@ -7,7 +7,7 @@ Uso:
   python3 cotiza.py /tmp/fp.json --criba momentum 20        # los 20 con mejor 3 y 6 meses sobre la media de 200
   python3 cotiza.py /tmp/fp.json --criba caidas 20          # los 20 más alejados de su máximo de 52 semanas
   python3 cotiza.py /tmp/fp.json --eventos AAPL SAP.DE URTH # splits y dividendos recientes de esos valores
-  python3 cotiza.py /tmp/fp.json --criba valor 20           # baratos y sanos: PER futuro < 15, FCF yield > 5 %, deuda neta/EBITDA < 2,5
+  python3 cotiza.py /tmp/fp.json --criba valor 20           # baratos y sanos (sin financieras): PER futuro < 15, FCF yield 5-30 %, deuda neta/EBITDA < 2,5
   python3 cotiza.py /tmp/fp.json --resultados 7 AAPL SAP.DE # quién presenta resultados en los próximos 7 días
 Los fundamentales se leen de fund.json en la misma carpeta que el fichero de precios (o --fund=ruta):
   curl -sL https://raw.githubusercontent.com/AntonVazquez/trading-bot-forward-test/main/fondo-pupitre/data/fundamentales.json -o /tmp/fund.json
@@ -49,7 +49,7 @@ def fund_line(t):
             f" · deuda neta/EBITDA {x(f['net_debt_ebitda'])}\n  margen op. {x(f['op_margin'], True)} · ROE {x(f['roe'], True)}"
             f" · crec. ingresos {x(f['rev_growth'], True)} · crec. BPA {x(f['eps_growth'], True)} · div. {x(f['div_yield'], True)}"
             f"\n  analistas {x(f['analyst_rating'], nd=2)} ({f.get('analysts') or 0}) · potencial {x(f['upside'], True)}"
-            f" · próximos resultados {f.get('next_earnings') or '—'} · sector {f.get('sector') or '—'} · dato del {f.get('as_of')}")
+            f" · próximos resultados {f.get('next_earnings') or 'sin fecha'} (últimos {f.get('last_earnings') or '—'}) · sector {f.get('sector') or '—'} · dato del {f.get('as_of')}")
 
 
 def show(data, t):
@@ -112,7 +112,7 @@ def main():
         if kind == "valor":
             def ok(t):
                 f = FUND.get(t) or {}
-                return (f.get("pe_fwd") and 0 < f["pe_fwd"] < 15 and (f.get("fcf_yield") or 0) > 0.05
+                return (f.get("pe_fwd") and 0 < f["pe_fwd"] < 15 and 0.05 < (f.get("fcf_yield") or 0) < 0.30
                         and f.get("net_debt_ebitda") is not None and f["net_debt_ebitda"] < 2.5)
             rows = [r for r in rows if ok(r[0])]
             rows.sort(key=lambda r: -(FUND[r[0]]["fcf_yield"] or 0))
