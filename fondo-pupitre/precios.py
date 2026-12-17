@@ -1,0 +1,241 @@
+"""Precios de cierre para Fondo Pupitre (simulación de cartera con agentes).
+
+Se ejecuta cada noche en GitHub Actions. Descarga con yfinance un año de
+datos diarios de un universo de acciones líquidas de EE. UU. y Europa, ETF
+y tipos de cambio, y escribe fondo-pupitre/data/latest.json con:
+
+- las últimas 10 sesiones de cada valor (apertura, máximo, mínimo, cierre,
+  volumen) en su moneda y en euros;
+- métricas para cribar: rentabilidad a 1, 3, 6 y 12 meses, distancia al
+  máximo de 52 semanas, si cotiza sobre la media de 50 y 200 sesiones y el
+  volumen medio negociado en euros.
+
+El universo se reconstruye desde Wikipedia en cada ejecución; si falla, se
+reutiliza el último universe.json guardado.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+import time
+from datetime import datetime, timezone
+from io import StringIO
+from pathlib import Path
+
+import pandas as pd
+import requests
+import yfinance as yf
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+UNIVERSE_FILE = DATA / "universe.json"
+EXTRA_FILE = ROOT / "extra_tickers.txt"
+UA = {"User-Agent": "Mozilla/5.0 (fondo-pupitre price bot; github actions)"}
+
+# (url, columnas candidatas, sufijo de Yahoo, mercado)
+INDICES = [
+    ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", ["Symbol"], "", "US"),
+    ("https://en.wikipedia.org/wiki/List_of_S%26P_400_companies", ["Symbol", "Ticker symbol"], "", "US"),
+    ("https://en.wikipedia.org/wiki/DAX", ["Ticker"], ".DE", "EU"),
+    ("https://en.wikipedia.org/wiki/CAC_40", ["Ticker"], ".PA", "EU"),
+    ("https://en.wikipedia.org/wiki/IBEX_35", ["Ticker"], ".MC", "EU"),
+    ("https://en.wikipedia.org/wiki/EURO_STOXX_50", ["Ticker"], "", "EU"),
+    ("https://en.wikipedia.org/wiki/FTSE_100_Index", ["Ticker", "EPIC"], ".L", "EU"),
+]
+
+ETFS = {
+    "URTH": "iShares MSCI World (benchmark)",
+    "SPY": "S&P 500", "QQQ": "Nasdaq 100", "IWM": "Russell 2000",
+    "GLD": "Oro", "IAU": "Oro", "SHY": "Bonos EE. UU. 1-3 años", "BIL": "Letras EE. UU.",
+    "IEF": "Bonos EE. UU. 7-10 años", "TLT": "Bonos EE. UU. 20+ años",
+    "XLK": "Tecnología", "XLF": "Financieras", "XLE": "Energía", "XLV": "Salud",
+    "XLI": "Industriales", "XLY": "Consumo discrecional", "XLP": "Consumo básico",
+    "XLU": "Utilities", "XLB": "Materiales", "XLRE": "Inmobiliario", "XLC": "Comunicaciones",
+    "SMH": "Semiconductores", "ITA": "Defensa y aeroespacial",
+}
+
+FX = {"USD": "EURUSD=X", "GBP": "EURGBP=X", "CHF": "EURCHF=X", "DKK": "EURDKK=X", "SEK": "EURSEK=X", "NOK": "EURNOK=X"}
+
+SUFFIX_CCY = {
+    "": "USD", ".DE": "EUR", ".PA": "EUR", ".MC": "EUR", ".AS": "EUR", ".MI": "EUR", ".BR": "EUR",
+    ".HE": "EUR", ".IR": "EUR", ".LS": "EUR", ".VI": "EUR", ".L": "GBp", ".SW": "CHF",
+    ".CO": "DKK", ".ST": "SEK", ".OL": "NOK",
+}
+
+
+def currency_of(ticker: str) -> str:
+    if "." in ticker:
+        suf = "." + ticker.rsplit(".", 1)[1]
+        return SUFFIX_CCY.get(suf, "EUR")
+    return "USD"
+
+
+def clean_symbol(raw: str, suffix: str) -> str | None:
+    s = str(raw).strip().upper().replace(" ", "")
+    if not s or s == "NAN":
+        return None
+    if suffix == "":
+        if "." in s and s.rsplit(".", 1)[1] in {"DE", "PA", "MC", "AS", "MI", "BR", "HE", "IR", "L", "SW", "CO"}:
+            return s
+        return s.replace(".", "-")  # BRK.B -> BRK-B
+    if s.endswith(suffix):
+        return s
+    if "." in s:
+        return s
+    if suffix == ".L":
+        s = s.rstrip(".")
+    return s + suffix
+
+
+def scrape_universe() -> dict:
+    universe = {}
+    for url, cols, suffix, market in INDICES:
+        try:
+            html = requests.get(url, headers=UA, timeout=30).text
+            tables = pd.read_html(StringIO(html))
+        except Exception as exc:  # noqa: BLE001
+            print(f"[universo] fallo leyendo {url}: {exc}", file=sys.stderr)
+            continue
+        found = 0
+        for t in tables:
+            t.columns = [str(c[-1] if isinstance(c, tuple) else c).strip() for c in t.columns]
+            col = next((c for c in cols if c in t.columns), None)
+            if not col or len(t) < 20:
+                continue
+            name_col = next((c for c in ("Security", "Company", "Name") if c in t.columns), None)
+            for _, row in t.iterrows():
+                sym = clean_symbol(row[col], suffix)
+                if sym:
+                    universe[sym] = {"market": market, "name": str(row[name_col]) if name_col else sym}
+                    found += 1
+            break
+        print(f"[universo] {url.rsplit('/', 1)[1]}: {found} valores")
+    return universe
+
+
+def load_universe() -> dict:
+    universe = scrape_universe()
+    previous = json.loads(UNIVERSE_FILE.read_text()) if UNIVERSE_FILE.exists() else {}
+    if len(universe) < 300 and previous:
+        print("[universo] Wikipedia incompleta: uso el universo guardado", file=sys.stderr)
+        universe = {**previous, **universe}
+    for t, name in ETFS.items():
+        universe[t] = {"market": "ETF", "name": name}
+    if EXTRA_FILE.exists():
+        for line in EXTRA_FILE.read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line:
+                universe.setdefault(line.upper(), {"market": "EU" if "." in line else "US", "name": line.upper()})
+    return universe
+
+
+def download(tickers: list[str]) -> dict[str, pd.DataFrame]:
+    out = {}
+    for i in range(0, len(tickers), 200):
+        chunk = tickers[i:i + 200]
+        df = yf.download(chunk, period="1y", interval="1d", group_by="ticker", auto_adjust=False,
+                         threads=True, progress=False)
+        for t in chunk:
+            try:
+                sub = df[t] if isinstance(df.columns, pd.MultiIndex) else df
+            except KeyError:
+                continue
+            sub = sub.dropna(subset=["Close"])
+            if len(sub):
+                out[t] = sub
+        time.sleep(2)
+    retry = [t for t in tickers if t not in out]
+    if retry and len(retry) < len(tickers):
+        time.sleep(10)
+        df = yf.download(retry, period="1y", interval="1d", group_by="ticker", auto_adjust=False,
+                         threads=False, progress=False)
+        for t in retry:
+            try:
+                sub = (df[t] if isinstance(df.columns, pd.MultiIndex) else df).dropna(subset=["Close"])
+            except KeyError:
+                continue
+            if len(sub):
+                out[t] = sub
+    return out
+
+
+def r(x, nd=4):
+    if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))):
+        return None
+    return round(float(x), nd)
+
+
+def main() -> int:
+    DATA.mkdir(parents=True, exist_ok=True)
+    universe = load_universe()
+    tickers = sorted(universe)
+    print(f"[datos] {len(tickers)} valores en el universo")
+    prices = download(tickers + list(FX.values()))
+
+    fx = {}
+    for ccy, sym in FX.items():
+        if sym in prices:
+            fx[ccy] = prices[sym]["Close"]
+
+    def to_eur(series: pd.Series, ccy: str) -> pd.Series:
+        if ccy == "EUR":
+            return series
+        if ccy == "GBp":
+            series, ccy = series / 100.0, "GBP"
+        rate = fx.get(ccy)
+        if rate is None:
+            return series * float("nan")
+        rate = rate.reindex(series.index.union(rate.index)).sort_index().ffill().reindex(series.index)
+        return series / rate
+
+    result, missing = {}, []
+    for t in tickers:
+        df = prices.get(t)
+        if df is None or len(df) < 5:
+            missing.append(t)
+            continue
+        ccy = currency_of(t)
+        close, opn = df["Close"], df["Open"]
+        close_eur, open_eur = to_eur(close, ccy), to_eur(opn, ccy)
+        last = close.iloc[-1]
+
+        def ret(n):
+            return r(last / close.iloc[-n - 1] - 1) if len(close) > n else None
+
+        vol_eur = (df["Volume"] * close_eur).tail(20).mean()
+        tail = df.tail(10)
+        rows = [[d.strftime("%Y-%m-%d"), r(row.Open), r(row.High), r(row.Low), r(row.Close), int(row.Volume or 0),
+                 r(open_eur.loc[d]), r(close_eur.loc[d])] for d, row in tail.iterrows()]
+        result[t] = {
+            "name": universe[t]["name"], "market": universe[t]["market"], "currency": ccy,
+            "rows": rows,
+            "metrics": {
+                "ret_1m": ret(21), "ret_3m": ret(63), "ret_6m": ret(126), "ret_12m": ret(len(close) - 1),
+                "dist_52w_high": r(last / close.max() - 1),
+                "above_sma50": bool(last > close.tail(50).mean()) if len(close) >= 50 else None,
+                "above_sma200": bool(last > close.tail(200).mean()) if len(close) >= 200 else None,
+                "avg_value_traded_eur_20d": r(vol_eur, 0),
+            },
+        }
+
+    fx_out = {ccy: [[d.strftime("%Y-%m-%d"), r(v, 6)] for d, v in s.tail(10).items()] for ccy, s in fx.items()}
+    last_session = max((v["rows"][-1][0] for v in result.values()), default=None)
+    payload = {
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "last_session": last_session,
+        "source": "Yahoo Finance via yfinance",
+        "columns": ["date", "open", "high", "low", "close", "volume", "open_eur", "close_eur"],
+        "note": "Precios en moneda local (GBp = peniques) y en EUR. fx = unidades de divisa por 1 EUR.",
+        "fx": fx_out,
+        "missing": missing,
+        "tickers": result,
+    }
+    (DATA / "latest.json").write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
+    UNIVERSE_FILE.write_text(json.dumps({t: universe[t] for t in result}, ensure_ascii=False, indent=0))
+    print(f"[datos] guardados {len(result)} valores; sin datos: {len(missing)}; última sesión: {last_session}")
+    return 0 if len(result) > 100 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

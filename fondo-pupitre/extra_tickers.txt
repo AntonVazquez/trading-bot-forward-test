@@ -1,0 +1,9 @@
+# Valores que se añaden al universo aunque no estén en los índices (uno por línea, ticker de Yahoo)
+NOVO-B.CO   # Novo Nordisk
+ASML.AS     # ASML
+RHM.DE      # Rheinmetall
+IDR.MC      # Indra
+PLTR        # Palantir
+ALAB        # Astera Labs
+SOFI        # SoFi
+KTOS        # Kratos
