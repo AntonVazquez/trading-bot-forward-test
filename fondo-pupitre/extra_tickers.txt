@@ -7,3 +7,4 @@ PLTR        # Palantir
 ALAB        # Astera Labs
 SOFI        # SoFi
 KTOS        # Kratos
+ZS          # Zscaler (Nasdaq, no está en el S&P 500)
