@@ -1,0 +1,38 @@
+name: Fondo Pupitre - fundamentales semanales
+
+on:
+  schedule:
+    - cron: '30 11 * * 5'   # viernes 11:30 UTC, antes del comité de la noche
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'fondo-pupitre/fundamentales.py'
+      - '.github/workflows/fondo_pupitre_fundamentales.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fondo-pupitre-fundamentales
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance
+      - run: python fondo-pupitre/fundamentales.py
+      - run: |
+          git config user.name "fondo-pupitre-bot"
+          git config user.email "actions@github.com"
+          git add fondo-pupitre/data/fundamentales.json
+          git diff --quiet --cached && exit 0
+          git commit -m "Fondo Pupitre: fundamentales $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 15; done
+          exit 1
