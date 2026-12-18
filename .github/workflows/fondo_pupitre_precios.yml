@@ -7,6 +7,9 @@ on:
     - cron: '7 21 * * 1-5'    # 21:07 UTC
     - cron: '37 21 * * 1-5'   # 21:37 UTC
     - cron: '3 22 * * 1-5'    # 22:03 UTC
+    # Repesca a la mañana siguiente (martes a sábado) por si GitHub no lanzó ninguna de las anteriores
+    - cron: '17 5 * * 2-6'    # 05:17 UTC
+    - cron: '47 7 * * 2-6'    # 07:47 UTC
   workflow_dispatch: {}
   push:
     branches: [main]
