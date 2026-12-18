@@ -243,6 +243,10 @@
 "market": "US",
 "name": "Applied Materials"
 },
+"AMC.L": {
+"market": "EU",
+"name": "Airtel Mobile Commerce"
+},
 "AMCR": {
 "market": "US",
 "name": "Amcor"
@@ -2210,10 +2214,6 @@
 "IFX.DE": {
 "market": "EU",
 "name": "Infineon Technologies"
-},
-"IGG.L": {
-"market": "EU",
-"name": "IG Group"
 },
 "IHG.L": {
 "market": "EU",
