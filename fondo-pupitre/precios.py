@@ -160,6 +160,73 @@ def download(tickers: list[str]) -> dict[str, pd.DataFrame]:
     return out
 
 
+def _norm(df: pd.DataFrame) -> pd.DataFrame:
+    """Índice por fecha de sesión, sin zona horaria, sin duplicados."""
+    idx = pd.to_datetime(df.index)
+    if getattr(idx, "tz", None) is not None:
+        idx = idx.tz_localize(None)
+    df = df.copy()
+    df.index = idx.normalize()
+    return df[~df.index.duplicated(keep="last")].sort_index()
+
+
+def _merge(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+    new = new.dropna(subset=["Close"])
+    if not len(new):
+        return old
+    both = pd.concat([_norm(old), _norm(new)])
+    return both[~both.index.duplicated(keep="last")].sort_index()
+
+
+def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
+    """Vuelve a pedir los valores cuya última sesión va por detrás de la más reciente del fichero.
+
+    A veces Yahoo devuelve un día sin datos para parte de los valores (p. ej. toda Europa) cuando se
+    mezclan mercados en una misma descarga. Se reintenta por mercado (mismo sufijo) y, si aún faltan,
+    valor a valor. Si un mercado estuvo cerrado ese día (festivo local), simplemente no habrá fila nueva.
+    """
+    for t in list(prices):
+        prices[t] = _norm(prices[t])
+    have = [t for t in tickers if t in prices]
+    if not have:
+        return
+    newest = max(prices[t].index[-1] for t in have)
+    stale = [t for t in have if prices[t].index[-1] < newest]
+    if not stale:
+        return
+    print(f"[repesca] {len(stale)} valores sin la sesión del {newest.date()}; se vuelven a pedir")
+    groups: dict[str, list[str]] = {}
+    for t in stale:
+        groups.setdefault(t.rsplit(".", 1)[1] if "." in t else "US", []).append(t)
+    for suffix, group in groups.items():
+        for i in range(0, len(group), 100):
+            chunk = group[i:i + 100]
+            try:
+                df = yf.download(chunk, period="1mo", interval="1d", group_by="ticker", auto_adjust=False,
+                                 actions=True, threads=False, progress=False)
+            except Exception as e:  # noqa: BLE001
+                print(f"[repesca] fallo en {suffix}: {e}")
+                continue
+            for t in chunk:
+                try:
+                    sub = df[t] if isinstance(df.columns, pd.MultiIndex) else df
+                except KeyError:
+                    continue
+                prices[t] = _merge(prices[t], sub)
+            time.sleep(2)
+    still = [t for t in stale if prices[t].index[-1] < newest]
+    for t in still[:80]:
+        try:
+            sub = yf.Ticker(t).history(period="1mo", interval="1d", auto_adjust=False, actions=True)
+            prices[t] = _merge(prices[t], sub)
+        except Exception as e:  # noqa: BLE001
+            print(f"[repesca] {t}: {e}")
+        time.sleep(0.5)
+    left = [t for t in stale if prices[t].index[-1] < newest]
+    print(f"[repesca] recuperados {len(stale) - len(left)}; siguen sin la sesión del {newest.date()}: {len(left)}"
+          + (f" (p. ej. {', '.join(left[:8])})" if left else ""))
+
+
 def r(x, nd=4):
     if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))):
         return None
@@ -172,6 +239,7 @@ def main() -> int:
     tickers = sorted(universe)
     print(f"[datos] {len(tickers)} valores en el universo")
     prices = download(tickers + list(FX.values()))
+    repair_stale(prices, tickers + list(FX.values()))
 
     fx = {}
     for ccy, sym in FX.items():
