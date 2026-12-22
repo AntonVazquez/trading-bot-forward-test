@@ -178,6 +178,26 @@ def _merge(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     return both[~both.index.duplicated(keep="last")].sort_index()
 
 
+def drop_partial(prices: dict[str, pd.DataFrame]) -> None:
+    """Quita la fila de hoy si su mercado aún no ha cerrado (si el workflow corre en plena sesión).
+
+    Cierres aproximados en UTC, con margen: Europa 17:00 y EE. UU. 21:15 (en verano cierran antes).
+    """
+    now = datetime.now(timezone.utc)
+    today = pd.Timestamp(now.date())
+    dropped = 0
+    for t, df in prices.items():
+        if not len(df) or df.index[-1] != today:
+            continue
+        eu = "." in t and not t.endswith("=X")
+        close_h, close_m = (17, 0) if eu else (21, 15)
+        if (now.hour, now.minute) < (close_h, close_m):
+            prices[t] = df.iloc[:-1]
+            dropped += 1
+    if dropped:
+        print(f"[datos] {dropped} valores con la sesión de hoy aún abierta: se descarta esa fila")
+
+
 def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
     """Vuelve a pedir los valores cuya última sesión va por detrás de la más reciente del fichero.
 
@@ -187,7 +207,8 @@ def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
     """
     for t in list(prices):
         prices[t] = _norm(prices[t])
-    have = [t for t in tickers if t in prices]
+    drop_partial(prices)
+    have = [t for t in tickers if t in prices and len(prices[t])]
     if not have:
         return
     newest = max(prices[t].index[-1] for t in have)
@@ -222,6 +243,9 @@ def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
         except Exception as e:  # noqa: BLE001
             print(f"[repesca] {t}: {e}")
         time.sleep(0.5)
+    for t in stale:
+        prices[t] = _norm(prices[t])
+    drop_partial(prices)
     left = [t for t in stale if prices[t].index[-1] < newest]
     print(f"[repesca] recuperados {len(stale) - len(left)}; siguen sin la sesión del {newest.date()}: {len(left)}"
           + (f" (p. ej. {', '.join(left[:8])})" if left else ""))
