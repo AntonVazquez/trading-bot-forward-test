@@ -201,7 +201,8 @@ def drop_partial(prices: dict[str, pd.DataFrame]) -> None:
 def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
     """Vuelve a pedir los valores cuya última sesión va por detrás de la más reciente del fichero.
 
-    A veces Yahoo devuelve un día sin datos para parte de los valores (p. ej. toda Europa) cuando se
+    A veces Yahoo publica tarde las velas diarias de un mercado (el 21/12/2026, las europeas tardaron
+    más de 12 horas en aparecer) y la descarga llega sin esa sesión para parte de los valores; también
     mezclan mercados en una misma descarga. Se reintenta por mercado (mismo sufijo) y, si aún faltan,
     valor a valor. Si un mercado estuvo cerrado ese día (festivo local), simplemente no habrá fila nueva.
     """
