@@ -33,7 +33,7 @@ públicos (SSRN) y han sido replicadas de forma independiente por terceros.
 
 Ambas se prueban sobre los mismos CSV de ES=F y NQ=F ya descargados
 (Yahoo Finance, 5 min, con pre/post-market), usando la apertura de NYSE
-(15:30 Madrid aprox.) como referencia de "apertura de sesión regular".
+(9:30 hora NY) como referencia de "apertura de sesión regular".
 
 Uso:
     python orb_vwap_strategies.py --csv datos_esf.csv --label "ES=F"
@@ -51,11 +51,13 @@ import numpy as np
 import pandas as pd
 
 MADRID = ZoneInfo("Europe/Madrid")
+NEWYORK = ZoneInfo("America/New_York")
 
-# Apertura/cierre de NYSE en hora Madrid (ver misma advertencia de DST que
-# en zcoin_box_strategy.py: ~1-2 semanas al año puede correrse 1h).
-SESSION_OPEN = dtime(15, 30)
-SESSION_CLOSE = dtime(22, 0)
+# Apertura/cierre de NYSE en hora de Nueva York. Las velas se convierten a
+# America/New_York al cargarlas, así la sesión sigue a NYSE también en las
+# semanas en que EE.UU. y España cambian de hora en fechas distintas.
+SESSION_OPEN = dtime(9, 30)
+SESSION_CLOSE = dtime(16, 0)
 
 RISK_PER_TRADE_PCT = 2.0
 TRANSACTION_COST_R = 0.05   # mismo criterio que en zcoin_box_strategy.py
@@ -66,8 +68,7 @@ def load_bars_from_csv(path: str) -> pd.DataFrame:
     df = df.set_index("timestamp").sort_index()
     if df.index.tz is None:
         df.index = df.index.tz_localize(MADRID)
-    else:
-        df.index = df.index.tz_convert(MADRID)
+    df.index = df.index.tz_convert(NEWYORK)
     df.columns = [c.lower() for c in df.columns]
     return df
 
