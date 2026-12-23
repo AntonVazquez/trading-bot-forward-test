@@ -297,6 +297,9 @@ def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
                     continue
                 prices[t] = _merge(prices[t], sub)
             time.sleep(2)
+    for t in stale:
+        prices[t] = _norm(prices[t])
+    drop_partial(prices)  # la repesca puede traer la sesión de hoy a medias y tapar que falta la de ayer
     still = [t for t in stale if prices[t].index[-1] < tg[t]]
     for t in still[:80]:
         try:
@@ -305,6 +308,9 @@ def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
         except Exception as e:  # noqa: BLE001
             print(f"[repesca] {t}: {e}")
         time.sleep(0.5)
+    for t in stale:
+        prices[t] = _norm(prices[t])
+    drop_partial(prices)
     still = [t for t in stale if prices[t].index[-1] < tg[t]]
     if still:
         from_intraday(prices, still)
