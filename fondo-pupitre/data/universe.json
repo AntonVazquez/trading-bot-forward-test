@@ -359,10 +359,6 @@
 "market": "US",
 "name": "Antero Resources"
 },
-"ARE": {
-"market": "US",
-"name": "Alexandria Real Estate Equities"
-},
 "ARES": {
 "market": "US",
 "name": "Ares Management"
@@ -2559,6 +2555,10 @@
 "market": "US",
 "name": "Lockheed Martin"
 },
+"LNG": {
+"market": "US",
+"name": "Cheniere Energy"
+},
 "LNT": {
 "market": "US",
 "name": "Alliant Energy"
@@ -2762,10 +2762,6 @@
 "MORN": {
 "market": "US",
 "name": "Morningstar, Inc."
-},
-"MOS": {
-"market": "US",
-"name": "Mosaic Company (The)"
 },
 "MP": {
 "market": "US",
