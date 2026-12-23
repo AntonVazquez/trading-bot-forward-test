@@ -178,6 +178,18 @@ def _merge(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     return both[~both.index.duplicated(keep="last")].sort_index()
 
 
+def expected_session(eu: bool) -> pd.Timestamp:
+    """Último día laborable cuyo mercado ya ha cerrado (sin contar festivos: si lo era, no habrá datos)."""
+    now = datetime.now(timezone.utc)
+    close_h, close_m = (17, 0) if eu else (21, 15)
+    d = pd.Timestamp(now.date())
+    if (now.hour, now.minute) < (close_h, close_m):
+        d -= pd.Timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= pd.Timedelta(days=1)
+    return d
+
+
 def drop_partial(prices: dict[str, pd.DataFrame]) -> None:
     """Quita la fila de hoy si su mercado aún no ha cerrado (si el workflow corre en plena sesión).
 
@@ -198,6 +210,48 @@ def drop_partial(prices: dict[str, pd.DataFrame]) -> None:
         print(f"[datos] {dropped} valores con la sesión de hoy aún abierta: se descarta esa fila")
 
 
+def from_intraday(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
+    """Último recurso: si Yahoo aún no ha publicado la vela diaria, la construye con las velas de 1 hora.
+
+    Apertura = primera vela, máximo/mínimo del día, cierre = última vela, volumen sumado. Solo añade
+    sesiones posteriores a la última diaria que ya tenía el valor (nunca sustituye una vela diaria).
+    """
+    built = 0
+    for i in range(0, len(tickers), 150):
+        chunk = tickers[i:i + 150]
+        try:
+            df = yf.download(chunk, period="5d", interval="60m", group_by="ticker", auto_adjust=False,
+                             threads=True, progress=False)
+        except Exception as e:  # noqa: BLE001
+            print(f"[intradía] fallo: {e}")
+            continue
+        for t in chunk:
+            try:
+                sub = (df[t] if isinstance(df.columns, pd.MultiIndex) else df).dropna(subset=["Close"])
+            except KeyError:
+                continue
+            if not len(sub):
+                continue
+            idx = pd.to_datetime(sub.index)
+            if getattr(idx, "tz", None) is not None:
+                idx = idx.tz_convert("UTC").tz_localize(None)
+            sub = sub.copy()
+            sub.index = idx
+            daily = sub.groupby(sub.index.normalize()).agg(
+                {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"})
+            last_daily = prices[t].index[-1]
+            daily = daily[daily.index > last_daily]
+            if not len(daily):
+                continue
+            daily["Adj Close"] = daily["Close"]
+            daily["Dividends"] = 0.0
+            daily["Stock Splits"] = 0.0
+            prices[t] = _merge(prices[t], daily)
+            built += 1
+        time.sleep(2)
+    print(f"[intradía] sesiones reconstruidas con velas de 1 hora para {built} valores")
+
+
 def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
     """Vuelve a pedir los valores cuya última sesión va por detrás de la más reciente del fichero.
 
@@ -211,11 +265,19 @@ def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
     have = [t for t in tickers if t in prices and len(prices[t])]
     if not have:
         return
-    newest = max(prices[t].index[-1] for t in have)
-    stale = [t for t in have if prices[t].index[-1] < newest]
+    present = max(prices[t].index[-1] for t in have)
+
+    def target(t: str) -> pd.Timestamp:
+        # La sesión que debería estar: la más reciente del fichero o la última ya cerrada de su mercado.
+        eu = "." in t and not t.endswith("=X")
+        return max(present, expected_session(eu)) if not t.endswith("=X") else present
+
+    tg = {t: target(t) for t in have}
+    stale = [t for t in have if prices[t].index[-1] < tg[t]]
     if not stale:
         return
-    print(f"[repesca] {len(stale)} valores sin la sesión del {newest.date()}; se vuelven a pedir")
+    newest = max(tg[t] for t in stale)
+    print(f"[repesca] {len(stale)} valores sin su última sesión (hasta el {newest.date()}); se vuelven a pedir")
     groups: dict[str, list[str]] = {}
     for t in stale:
         groups.setdefault(t.rsplit(".", 1)[1] if "." in t else "US", []).append(t)
@@ -235,7 +297,7 @@ def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
                     continue
                 prices[t] = _merge(prices[t], sub)
             time.sleep(2)
-    still = [t for t in stale if prices[t].index[-1] < newest]
+    still = [t for t in stale if prices[t].index[-1] < tg[t]]
     for t in still[:80]:
         try:
             sub = yf.Ticker(t).history(period="1mo", interval="1d", auto_adjust=False, actions=True)
@@ -243,11 +305,14 @@ def repair_stale(prices: dict[str, pd.DataFrame], tickers: list[str]) -> None:
         except Exception as e:  # noqa: BLE001
             print(f"[repesca] {t}: {e}")
         time.sleep(0.5)
+    still = [t for t in stale if prices[t].index[-1] < tg[t]]
+    if still:
+        from_intraday(prices, still)
     for t in stale:
         prices[t] = _norm(prices[t])
     drop_partial(prices)
-    left = [t for t in stale if prices[t].index[-1] < newest]
-    print(f"[repesca] recuperados {len(stale) - len(left)}; siguen sin la sesión del {newest.date()}: {len(left)}"
+    left = [t for t in stale if prices[t].index[-1] < tg[t]]
+    print(f"[repesca] recuperados {len(stale) - len(left)}; siguen sin su última sesión: {len(left)}"
           + (f" (p. ej. {', '.join(left[:8])})" if left else ""))
 
 
