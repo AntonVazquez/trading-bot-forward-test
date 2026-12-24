@@ -266,3 +266,5 @@ logged_at,date,symbol,strategy,direction,valid,reason,entry,stop,r_multiple
 2026-12-23T04:05:03.801064+01:00,2026-12-22,ES=F,orb_zarattini,short,True,,7369.5,7389.25,-1.05
 2026-12-23T04:05:04.249466+01:00,2026-12-22,NQ=F,caja_zcoin,short,True,,27691.25,27876.75,-0.845
 2026-12-23T04:05:04.259245+01:00,2026-12-22,NQ=F,orb_zarattini,short,True,,27751.5,27861.5,-0.843
+2026-12-24T04:00:27.066459+01:00,2026-12-23,ES=F,orb_zarattini,short,False,El precio nunca rompió el rango de apertura en el sentido del sesgo,7366.5,7387.5,
+2026-12-24T04:00:27.434791+01:00,2026-12-23,NQ=F,orb_zarattini,long,True,,27809.0,27701.0,3.172
