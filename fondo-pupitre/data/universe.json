@@ -2603,6 +2603,10 @@
 "market": "US",
 "name": "Landstar System"
 },
+"LTH": {
+"market": "US",
+"name": "Life Time, Inc."
+},
 "LULU": {
 "market": "US",
 "name": "Lululemon Athletica"
@@ -4011,6 +4015,10 @@
 "market": "US",
 "name": "Target Corporation"
 },
+"TGTX": {
+"market": "US",
+"name": "TG Therapeutics"
+},
 "THC": {
 "market": "US",
 "name": "Tenet Health"
@@ -4434,10 +4442,6 @@
 "WH": {
 "market": "US",
 "name": "Wyndham Hotels & Resorts"
-},
-"WHR": {
-"market": "US",
-"name": "Whirlpool Corporation"
 },
 "WING": {
 "market": "US",
